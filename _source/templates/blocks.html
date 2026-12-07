@@ -3,8 +3,8 @@
 
 {% macro actions() -%}
 <p class="actions">
-  <a class="btn" href="{{ site.links.book }}" target="_blank" rel="noopener">{{ t.buy }}</a>
-  <a class="btn ghost" href="{{ site.links.substack }}" target="_blank" rel="noopener">{{ t.read }}</a>
+  <a class="btn" href="{{ site.links.substack }}" target="_blank" rel="noopener">{{ t.read }}</a>
+  <a class="text-link" href="{{ url_for('about') }}">{{ t.more_about }} →</a>
 </p>
 {%- endmacro %}
 
@@ -59,8 +59,10 @@
 
 {% macro subscribe() -%}
 <aside class="subscribe">
-  <h2>{{ t.subscribe_title }}</h2>
-  <p>{{ t.subscribe_text }}</p>
+  <div class="subscribe-text">
+    <h2>{{ t.subscribe_title }}</h2>
+    <p>{{ t.subscribe_text }}</p>
+  </div>
   <iframe src="{{ site.links.substack_embed }}" title="Substack" width="480" height="150" loading="lazy"></iframe>
 </aside>
 {%- endmacro %}

@@ -40,7 +40,8 @@ text:
     description: "Carmo Meireles, escritora. Histórias de natureza e de família, haiku e chá. Autora de «Nem Todos os Pássaros Querem Voar»."
     nav: { home: "Início", writing: "Escrita", tea: "Chá", about: "Sobre" }
     buy: "Comprar o livro"
-    read: "Ler no Substack"
+    read: "Ler as cartas no Substack"
+    more_about: "Sobre mim"
     contact: "Contacto"
     subscribe_title: "Uma carta de duas em duas semanas"
     subscribe_text: "Chá, livros e haiku, ao ritmo das estações. Gratuito."
@@ -57,7 +58,8 @@ text:
     description: "Carmo Meireles, writer. Stories of nature and family, haiku and tea. Author of the novel Nem Todos os Pássaros Querem Voar (Not All Birds Want to Fly)."
     nav: { home: "Home", writing: "Writing", tea: "Tea", about: "About" }
     buy: "Buy the book"
-    read: "Read on Substack"
+    read: "Read my letters on Substack"
+    more_about: "About me"
     contact: "Contact"
     subscribe_title: "A letter every two weeks"
     subscribe_text: "Tea, books and haiku, following the seasons. Free."

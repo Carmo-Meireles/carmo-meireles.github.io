@@ -1,164 +1,185 @@
 /* Carmo Meireles · writer website
-   The season colours (--season, --season-line) come from _source/data/site.yml. */
+   --season (buttons) and --season-line come from _source/data/site.yml.
+   --accent is the colour of the 亀鷺 seal: used for details (lines, links, seal, borders). */
 
 :root {
   --paper: #fbf6ec;
   --paper-2: #f3ebdc;
+  --card: #fffdf8;
   --ink: #2f2a22;
   --ink-soft: #6a6052;
   --season: #6b6f3f;
   --season-line: #e8c7c5;
+  --accent: #b5704f;
+  --accent-ink: #94553a;
+  --accent-soft: #ecd3c4;
   --serif: "EB Garamond", "Shippori Mincho", Georgia, serif;
   --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --wrap: 46rem;
+  --page: 68rem;      /* overall width on computer */
+  --read: 42rem;      /* comfortable line length for text */
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 1.18rem/1.65 var(--serif);
-}
-.lang-ja { font-family: var(--mincho); font-size: 1.05rem; line-height: 1.9; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.18rem/1.65 var(--serif); }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--season); text-decoration-color: var(--season-line); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
-a:hover { text-decoration-color: var(--season); }
+a { color: var(--accent-ink); text-decoration-color: var(--accent-soft); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 cite { font-style: italic; }
-.lang-ja cite { font-style: normal; }
 
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 1.5rem; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 10; }
 
+/* Text pages: text keeps a reading width, pictures and grids use the whole page */
+main > p, main > ul, main > ol, main > h1, main > h2, main > h3, main > .lead, .feature > p, .feature > h2 { max-width: var(--read); }
+
 /* Header */
-.top { border-bottom: 1px solid var(--season-line); }
-.top-inner { max-width: 64rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem; }
+.top { border-bottom: 1px solid var(--accent-soft); }
+.top-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem; }
 .brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; font-family: var(--mincho); font-weight: 600; font-size: 1.1rem; margin-right: auto; }
-.seal { font-family: var(--mincho); color: var(--paper); background: var(--season); border-radius: 4px; padding: 0.15em 0.3em; font-size: 0.85em; letter-spacing: 0.05em; writing-mode: horizontal-tb; }
+.brand:hover { color: var(--ink); }
+.seal { font-family: var(--mincho); color: var(--paper); background: var(--accent); border-radius: 4px; padding: 0.15em 0.3em; font-size: 0.85em; letter-spacing: 0.05em; }
 .seal.inline { font-size: 0.8em; }
 .seal.big { display: inline-block; font-size: 2rem; padding: 0.3em 0.5em; }
-.menu, .langs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; align-items: center; font-size: 1.02rem; }
+.menu, .langs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; align-items: center; font-size: 1.02rem; }
 .menu a, .langs a { color: var(--ink); text-decoration: none; }
-.menu a[aria-current], .menu a:hover { color: var(--season); text-decoration: underline; text-decoration-color: var(--season-line); }
-.menu .buy { color: var(--paper); background: var(--season); padding: 0.2em 0.8em; border-radius: 999px; }
+.menu a[aria-current], .menu a:hover { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent); }
+.menu .buy { color: var(--paper); background: var(--season); padding: 0.2em 0.85em; border-radius: 999px; }
 .menu .buy:hover { color: var(--paper); text-decoration: none; opacity: 0.9; }
 .langs { font-size: 0.9rem; gap: 0.6rem; }
 .langs a { color: var(--ink-soft); }
-.langs a[aria-current] { color: var(--ink); font-weight: 500; border-bottom: 2px solid var(--season-line); }
-.review-note { margin: 0 0 1rem; padding: 0.5rem 1.25rem; text-align: center; font-size: 0.9rem; background: var(--paper-2); color: var(--ink-soft); }
+.langs a[aria-current] { color: var(--ink); font-weight: 500; border-bottom: 2px solid var(--accent); }
 
 /* Type */
-main { padding-top: 2.5rem; padding-bottom: 3rem; }
+main { padding-top: 2.5rem; padding-bottom: 3.5rem; }
 h1, h2, h3 { font-family: var(--mincho); font-weight: 600; line-height: 1.3; }
 h1 { font-size: 2.1rem; margin: 0 0 1.5rem; }
 h2 { font-size: 1.45rem; margin: 3rem 0 1rem; }
-h2::before { content: ""; display: block; width: 2.5rem; border-top: 2px solid var(--season-line); margin-bottom: 0.9rem; }
+h2::before { content: ""; display: block; width: 2.5rem; border-top: 2px solid var(--accent); margin-bottom: 0.9rem; }
 h3 { font-size: 1.1rem; }
 .lead { font-size: 1.3rem; }
-.kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.75rem; }
-.lang-ja .kicker { text-transform: none; letter-spacing: 0.05em; }
+.kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; color: var(--accent-ink); margin: 0 0 0.75rem; }
 
-/* Hero: name big, sentence smaller, photo beside the text.
-   Three layouts to choose from: hero-side (photo beside), hero-arch (arched photo on the left), hero-round (small round photo). */
-.hero { display: grid; gap: 2.25rem; align-items: center; padding: 1.5rem 0 0.5rem; }
-.hero h1 { font-size: clamp(2.1rem, 4.6vw, 2.9rem); font-weight: 400; margin: 0 0 0.75rem; }
+/* Buttons: the only place for the season green */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 1.75rem 0 0; }
+.btn { display: inline-block; padding: 0.5em 1.3em; border-radius: 999px; background: var(--season); color: var(--paper); text-decoration: none; font-size: 1.02rem; }
+.btn:hover { color: var(--paper); opacity: 0.9; }
+.btn.ghost { background: transparent; color: var(--season); box-shadow: inset 0 0 0 1.5px var(--season); }
+.text-link { font-size: 1.02rem; }
+
+/* Hero */
+.hero { display: grid; gap: 3.5rem; align-items: center; padding: 0.5rem 0 1rem; }
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); font-weight: 400; margin: 0 0 0.85rem; }
 .hero h1::before { display: none; }
-.hero-sub { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); margin: 0; max-width: 28rem; }
-.hero-photo { margin: 0; }
-.hero-photo img { width: 100%; object-fit: cover; }
+.hero-sub { font-size: 1.3rem; line-height: 1.5; color: var(--ink-soft); margin: 0; max-width: 30rem; }
+.hero-photo { margin: 0; position: relative; }
+.hero-photo img { width: 100%; object-fit: cover; position: relative; }
 
+/* B · arch: photo on the left, like a window, with a second arch drawn behind it and the seal */
+.hero-arch { grid-template-columns: minmax(0, 22rem) 1fr; }
+.hero-arch .hero-photo { order: -1; margin: 0 1.1rem 1.1rem 0; }
+.hero-arch .hero-photo img { aspect-ratio: 3 / 4; border-radius: 999px 999px 6px 6px; }
+.hero-arch .hero-photo::before {
+  content: ""; position: absolute; inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+  border: 1.5px solid var(--accent); border-radius: 999px 999px 6px 6px;
+}
+.stamp {
+  position: absolute; z-index: 2; right: -1.6rem; bottom: 2.2rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+  font-family: var(--mincho); font-size: 1.6rem; line-height: 1; color: var(--accent-ink);
+}
+.stamp span { writing-mode: vertical-rl; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--paper); background: var(--accent); border-radius: 3px; padding: 0.35em 0.2em; }
+
+/* Other hero layouts kept for comparison */
 .hero-side { grid-template-columns: 1.35fr 1fr; }
 .hero-side .hero-photo img { aspect-ratio: 4 / 5; border-radius: 6px; }
-
-.hero-arch { grid-template-columns: 1fr 1.4fr; }
-.hero-arch .hero-photo { order: -1; }
-.hero-arch .hero-photo img { aspect-ratio: 3 / 4; border-radius: 999px 999px 6px 6px; }
-
+.hero-side .stamp, .hero-round .stamp { display: none; }
 .hero-round { grid-template-columns: auto 1fr; gap: 1.75rem; }
 .hero-round .hero-photo { order: -1; width: 9.5rem; }
-.hero-round .hero-photo img { aspect-ratio: 1; border-radius: 50%; object-position: 30% 30%; }
+.hero-round .hero-photo img { aspect-ratio: 1; border-radius: 50%; }
 
-@media (max-width: 40rem) {
-  .hero-side, .hero-arch { grid-template-columns: 1fr; }
-  .hero-side .hero-photo, .hero-arch .hero-photo { max-width: 15rem; }
-  .hero-arch .hero-photo { order: 0; }
-  .hero-round { grid-template-columns: 1fr; }
-  .hero-round .hero-photo { width: 7.5rem; }
-}
-
-/* Buttons */
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0; }
-.btn { display: inline-block; padding: 0.45em 1.2em; border-radius: 999px; background: var(--season); color: var(--paper); text-decoration: none; font-size: 1.02rem; }
-.btn:hover { opacity: 0.9; }
-.btn.ghost { background: transparent; color: var(--season); box-shadow: inset 0 0 0 1.5px var(--season); }
+/* Home: book and haiku side by side */
+.home-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.5rem; align-items: start; margin-top: 3.5rem; }
+.home-grid .book { margin: 0; }
+.home-grid .feature h2 { margin-top: 0; }
+.home-grid .poems { grid-template-columns: 1fr; max-width: 20rem; }
 
 /* Book */
-.book { display: grid; grid-template-columns: minmax(0, 11rem) 1fr; gap: 1.75rem; align-items: start; margin: 3rem 0; padding: 1.75rem; background: var(--paper-2); border-radius: 6px; }
+.book { display: grid; grid-template-columns: minmax(0, 11rem) 1fr; gap: 1.75rem; align-items: start; margin: 3rem 0; padding: 1.75rem; background: var(--paper-2); border-radius: 6px; max-width: 52rem; }
 .book .cover img { border-radius: 2px; box-shadow: 0 10px 24px rgba(47, 42, 34, 0.18); }
 .book-title { margin: 0 0 0.3rem; font-size: 1.5rem; }
 .book-title::before { display: none; }
 .book-meta { color: var(--ink-soft); font-size: 1rem; margin: 0 0 1rem; }
-.book:not(:has(.cover)) { grid-template-columns: 1fr; }
 
-/* Poems */
-.poems { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
-.poem { margin: 0; padding: 1.25rem 1.25rem 1rem; background: #fffdf8; border-left: 3px solid var(--season-line); }
-.poem img { margin: -1.25rem -1.25rem 1rem; width: calc(100% + 2.5rem); max-width: none; }
+/* Poems and haiga */
+.poems { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+.poem { margin: 0; padding: 1.25rem 1.25rem 1rem; background: var(--card); border-left: 3px solid var(--accent-soft); }
 .haiku { font-family: var(--mincho); font-size: 1.08rem; line-height: 1.75; margin: 0 0 0.75rem; }
 .haiku.original { font-family: var(--serif); font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
-.haiku .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.haiku .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-ink); }
 .poem figcaption { font-size: 0.82rem; color: var(--ink-soft); }
+.poem.haiga { padding: 0 0 0.9rem; background: transparent; border-left: 0; }
+.poem.haiga img { margin: 0 0 0.6rem; width: 100%; border-radius: 6px; box-shadow: 0 6px 18px rgba(47, 42, 34, 0.12); }
 
-/* Sections */
-.feature { margin: 1rem 0; }
-.subscribe { margin: 3.5rem 0 1rem; padding: 1.75rem; border: 1.5px solid var(--season-line); border-radius: 6px; text-align: center; }
+/* Photos */
+.photo { margin: 2rem 0; }
+.photo img { width: 100%; border-radius: 6px; }
+.page-writing .photo img { aspect-ratio: 21 / 8; object-fit: cover; object-position: 30% 40%; }
+.page-about .photo { max-width: var(--read); }
+
+/* Substack letters */
+.letters ul { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem; }
+.letters li { display: flex; flex-direction: column; gap: 0.3rem; }
+.letters li a { color: var(--ink); text-decoration: none; }
+.letters li img { border-radius: 4px; margin-bottom: 0.5rem; aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.letter-title { font-family: var(--mincho); font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
+.letters li a:hover .letter-title { color: var(--accent-ink); }
+.letter-date { font-size: 0.85rem; color: var(--ink-soft); }
+.letters li p { margin: 0; font-size: 0.98rem; color: var(--ink-soft); }
+.letters-lang { font-size: 0.95rem; color: var(--ink-soft); margin-top: -0.5rem; }
+
+/* Subscribe: text and form side by side */
+.subscribe { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin: 3.5rem 0 1rem; padding: 2rem; background: var(--paper-2); border-radius: 6px; }
 .subscribe h2 { margin-top: 0; }
-.subscribe h2::before { margin-left: auto; margin-right: auto; }
-.subscribe iframe { width: 100%; max-width: 30rem; border: 0; background: transparent; }
+.subscribe p { margin: 0; color: var(--ink-soft); }
+.subscribe iframe { width: 100%; height: 150px; border: 0; background: transparent; }
 
 /* About */
-.about { display: grid; grid-template-columns: minmax(0, 14rem) 1fr; gap: 1.75rem; align-items: start; }
-.about:not(:has(.portrait)) { grid-template-columns: 1fr; }
-.portrait { border-radius: 4px; }
-.pubs ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.pubs ul { list-style: none; padding: 0; margin: 0 0 1rem; max-width: var(--read); }
 .pubs li { padding: 0.4rem 0; border-bottom: 1px solid var(--paper-2); }
-.pub-year { margin: 1rem 0 0.25rem; color: var(--season); }
+.pub-year { margin: 1rem 0 0.25rem; color: var(--accent-ink); }
 
 /* Footer */
-.foot { border-top: 1px solid var(--season-line); padding: 2rem 0 2.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+.foot { border-top: 1px solid var(--accent-soft); padding: 2rem 0 2.5rem; font-size: 0.95rem; color: var(--ink-soft); }
 .foot-inner p { margin: 0.35rem 0; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-.season-kanji { font-family: var(--mincho); color: var(--season); }
+.season-kanji { font-family: var(--mincho); color: var(--accent); }
 .foot-small { font-size: 0.82rem; }
 
 /* Root and 404 */
 .root-choice { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 
+@media (max-width: 52rem) {
+  .home-grid, .subscribe { grid-template-columns: 1fr; }
+  .home-grid .poems { max-width: 22rem; }
+}
 @media (max-width: 40rem) {
   body { font-size: 1.1rem; }
-  .book, .about { grid-template-columns: 1fr; }
+  .wrap { padding: 0 1.25rem; }
+  .hero { gap: 2.25rem; }
+  .hero-arch, .hero-side, .hero-round { grid-template-columns: 1fr; }
+  .hero-arch .hero-photo { order: 0; max-width: 15rem; }
+  .stamp { right: -1.4rem; }
+  .book { grid-template-columns: 1fr; }
   .book .cover { max-width: 10rem; }
   .menu { width: 100%; }
+  .page-writing .photo img { aspect-ratio: 4 / 3; }
 }
 
-/* Latest Substack letters (filled in when the site is built) */
-.letters ul { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.25rem; }
-.letters li { display: flex; flex-direction: column; gap: 0.3rem; }
-.letters li a { color: var(--ink); text-decoration: none; }
-.letters li img { border-radius: 4px; margin-bottom: 0.5rem; aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
-.letter-title { font-family: var(--mincho); font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
-.letters li a:hover .letter-title { color: var(--season); }
-.letter-date { font-size: 0.85rem; color: var(--ink-soft); }
-.letters li p { margin: 0; font-size: 0.98rem; color: var(--ink-soft); }
-.letters-lang { font-size: 0.95rem; color: var(--ink-soft); margin-top: -0.5rem; }
+/* Home: left column = book + Substack project, right column = haiku */
+.home-main .tartaruga h2 { margin-top: 2.5rem; }
+.home-grid > .feature .poems { max-width: 18rem; }
 
-/* Haiga: the poem is part of the image */
-.poem.haiga { padding: 0 0 0.9rem; background: transparent; border-left: 0; }
-.poem.haiga img { margin: 0 0 0.6rem; width: 100%; border-radius: 6px; box-shadow: 0 6px 18px rgba(47, 42, 34, 0.12); }
-.poem.haiga .haiku.original, .poem.haiga figcaption { padding: 0 0.2rem; }
-
-/* Photos */
-.photo { margin: 2rem 0; }
-.photo img { width: 100%; border-radius: 6px; }
+/* Keyboard focus: always visible */
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
