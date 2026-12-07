@@ -5,14 +5,26 @@ description: "Letters by Carmo Meireles on writing, creativity, contests and her
 
 # Writing
 
-<p class="lead">{{ sections['escrita'].about[lang] }}</p>
+<p class="lead">I write novels, short stories and haiku. Here is my book, what I write about the process, and what comes next.</p>
+
+## The book
+
+{{ blocks.book("Two bird sisters are separated on the day they learn to fly. A story of nature and family, about loneliness and abandonment. Written in Portuguese.") }}
+
+{{ blocks.latest_posts(60, kind='nem-todos-os-passaros-querem-voar', heading=False) }}
+
+<section class="feature" markdown="1" id="cartas">
+## On writing
+
+{{ sections['escrita'].about[lang] }}
 
 {{ blocks.latest_posts(60, kind='escrita', heading=False) }}
+</section>
 
 <section class="feature" markdown="1" id="haiku">
 ## Haiku
 
-I have written a haiku a day since October 2026, following the seasons of Portugal. These are the ones already published, in Portuguese with my English versions.
+The haiku from my tea tastings, in Portuguese with my English versions.
 
 {{ blocks.haiku_carousel() }}
 </section>

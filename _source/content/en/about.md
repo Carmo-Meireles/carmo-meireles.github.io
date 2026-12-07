@@ -23,6 +23,8 @@ In 2026 I published my first novel, *Nem Todos os Pássaros Querem Voar*, and I 
 
 **High-resolution photos and cover:** [portrait](/assets/press/carmo-meireles-retrato.jpg) · [in nature](/assets/press/carmo-meireles-natureza.jpg) · [book cover](/assets/press/nem-todos-os-passaros-querem-voar-capa.jpg)
 
+{{ blocks.instagram() }}
+
 <h2 id="contacto">Contact</h2>
 
 For readings, collaborations, publishers and press: message me on [Instagram]({{ site.links.instagram }}) or reply to one of my [Substack]({{ site.links.substack }}) letters.{% if site.links.email %} Email: [{{ site.links.email }}](mailto:{{ site.links.email }}).{% endif %}

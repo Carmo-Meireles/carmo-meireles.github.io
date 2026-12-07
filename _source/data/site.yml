@@ -30,15 +30,15 @@ book:
   cover: "images/book.jpg"
 
 slugs:
-  pt: { home: "", writing: "escrita", reading: "leitura", tea: "cha", book: "livro", about: "sobre", letters: "cartas" }
-  en: { home: "", writing: "writing", reading: "reading", tea: "tea", book: "book", about: "about", letters: "letters" }
+  pt: { home: "", writing: "escrita", reading: "leitura", tea: "cha", about: "sobre", letters: "cartas" }
+  en: { home: "", writing: "writing", reading: "reading", tea: "tea", about: "about", letters: "letters" }
 
 text:
   pt:
     lang_name: "Português"
     role: "escritora"
     description: "Carmo Meireles, escritora. Histórias de natureza e de família, haiku e chá. Autora de «Nem Todos os Pássaros Querem Voar»."
-    nav: { home: "Início", writing: "Escrita", reading: "Leitura", tea: "Chá", book: "O livro", about: "Sobre" }
+    nav: { home: "Início", writing: "Escrita", reading: "Leitura", tea: "Chá", about: "Sobre" }
     buy: "Comprar o livro"
     read: "Ler as cartas"
     more_about: "Sobre mim"
@@ -64,7 +64,7 @@ text:
     lang_name: "English"
     role: "writer"
     description: "Carmo Meireles, writer. Stories of nature and family, haiku and tea. Author of the novel Nem Todos os Pássaros Querem Voar (Not All Birds Want to Fly)."
-    nav: { home: "Home", writing: "Writing", reading: "Reading", tea: "Tea", book: "The book", about: "About" }
+    nav: { home: "Home", writing: "Writing", reading: "Reading", tea: "Tea", about: "About" }
     buy: "Buy the book"
     read: "Read the letters"
     more_about: "About me"

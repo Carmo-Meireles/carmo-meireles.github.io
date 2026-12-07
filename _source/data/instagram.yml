@@ -1,7 +1,22 @@
-# Instagram posts to show on the site (Instagram doesn't let a site read them on its own).
-# For each one: save the image in images/instagram/, then add:
-#   - image: images/instagram/<name>.jpg
-#     link: https://www.instagram.com/p/...   (the post)
-#     alt: { pt: "what the image shows", en: "..." }
+# Instagram posts shown on the site (Instagram doesn't let a site read them on its own).
+# Images are saved in images/instagram/ (taken from Carmo's public profile @carmomeireles11).
 # Only posts already published on Instagram. Nothing unpublished.
-posts: []
+posts:
+  - image: images/instagram/DglMgaiDTkY.jpg
+    link: https://www.instagram.com/p/DglMgaiDTkY/
+    alt: { pt: "Bolo de pu-erh partido ao meio; Prova n.º 04", en: "A pu-erh tea cake broken in half; Tasting No. 04" }
+  - image: images/instagram/Dgcg5xQDR-h.jpg
+    link: https://www.instagram.com/p/Dgcg5xQDR-h/
+    alt: { pt: "Carmo com a sua cadela; Tea time reading", en: "Carmo with her dog; Tea time reading" }
+  - image: images/instagram/DfjhKWrOZ2_.jpg
+    link: https://www.instagram.com/p/DfjhKWrOZ2_/
+    alt: { pt: "Carmo num bosque a olhar para cima; ideia, história e personagens do livro", en: "Carmo in a wood looking up; the book's idea, story and characters" }
+  - image: images/instagram/DZ7MsXUl1RU.jpg
+    link: https://www.instagram.com/p/DZ7MsXUl1RU/
+    alt: { pt: "O livro Nem Todos os Pássaros Querem Voar entre heras: já disponível", en: "The novel among ivy leaves: out now" }
+  - image: images/instagram/DZGFeh0l7Jv.jpg
+    link: https://www.instagram.com/p/DZGFeh0l7Jv/
+    alt: { pt: "Carmo a espreitar por uma tampa de chá; A tartaruga e a garça", en: "Carmo peeking through a tea lid; The Turtle and the Heron" }
+  - image: images/instagram/DYzu_UNl1jF.jpg
+    link: https://www.instagram.com/p/DYzu_UNl1jF/
+    alt: { pt: "Carmo entre árvores; sobre a autora", en: "Carmo among trees; about the author" }

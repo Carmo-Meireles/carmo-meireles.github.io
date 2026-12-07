@@ -5,14 +5,26 @@ description: "Cartas de Carmo Meireles sobre escrita, criatividade, concursos e 
 
 # Escrita
 
-<p class="lead">{{ sections['escrita'].about[lang] }}</p>
+<p class="lead">Escrevo romances, contos e haiku. Aqui fica o meu livro, o que escrevo sobre o processo e o que vem a seguir.</p>
+
+## O livro
+
+{{ blocks.book("A história de duas irmãs-pássaro separadas no dia em que aprendem a voar. Uma história de natureza e de família, sobre solidão e abandono.") }}
+
+{{ blocks.latest_posts(60, kind='nem-todos-os-passaros-querem-voar', heading=False) }}
+
+<section class="feature" markdown="1" id="cartas">
+## Sobre escrita
+
+{{ sections['escrita'].about[lang] }}
 
 {{ blocks.latest_posts(60, kind='escrita', heading=False) }}
+</section>
 
 <section class="feature" markdown="1" id="haiku">
 ## Haiku
 
-Escrevo um haiku por dia desde outubro de 2026, ao ritmo das estações de Portugal. Aqui ficam os que já publiquei.
+Os haiku das minhas provas de chá.
 
 {{ blocks.haiku_carousel() }}
 </section>

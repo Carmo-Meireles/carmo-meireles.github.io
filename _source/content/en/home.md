@@ -21,7 +21,7 @@ description: "Carmo Meireles, Portuguese writer. Stories of nature and family, h
 <section class="feature" markdown="1">
 ## Haiku
 
-I write a haiku a day, following the seasons. Written in Portuguese, with my English versions. [All haiku →]({{ url_for('writing') }}#haiku)
+The haiku from my tea tastings, in Portuguese with my English versions. [All haiku →]({{ url_for('writing') }}#haiku)
 
 {{ blocks.haiku_carousel() }}
 </section>

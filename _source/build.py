@@ -23,7 +23,7 @@ from markupsafe import Markup
 SRC = Path(__file__).parent
 ROOT = SRC.parent
 LANGS = ["pt", "en"]  # Japanese will be added later by Carmo
-PAGES = ["home", "writing", "reading", "tea", "book", "about"]
+PAGES = ["home", "writing", "reading", "tea", "about"]
 IMG_EXTS = [".jpg", ".jpeg", ".png", ".webp"]
 
 
@@ -277,6 +277,8 @@ def build():
     import shutil
     count_pubs = len(publications)
     posts = all_letters()
+    for lang in LANGS:  # old pages that no longer exist
+        shutil.rmtree(ROOT / lang / {"pt": "livro", "en": "book"}[lang], ignore_errors=True)
     for lang in LANGS:  # letter pages are rebuilt from the feed every time
         shutil.rmtree(ROOT / lang / site["slugs"][lang]["letters"], ignore_errors=True)
     sitemap = []
@@ -308,7 +310,7 @@ def build():
         # One page per Substack letter.
         for post in ctx_common["posts"]:
             alternates = {l: BASE + letter_url(l, post["slug"]) for l in LANGS}
-            section_page = {"cha": "tea", "livros": "reading", "nem-todos-os-passaros-querem-voar": "book"}
+            section_page = {"cha": "tea", "livros": "reading"}
             ctx = dict(ctx_common, page="letter", current=section_page.get(post["kind"], "writing"), post=post, alternates=alternates,
                        canonical=alternates[lang], url_for=lambda p, l=lang: page_url(l, p),
                        meta={"title": post["title"], "description": post["summary"]})

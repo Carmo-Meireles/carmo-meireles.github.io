@@ -21,7 +21,7 @@ description: "Carmo Meireles, escritora. Histórias de natureza e de família, h
 <section class="feature" markdown="1">
 ## Haiku
 
-Escrevo um haiku por dia, ao ritmo das estações. [Todos os haiku →]({{ url_for('writing') }}#haiku)
+Os haiku das minhas provas de chá. [Todos os haiku →]({{ url_for('writing') }}#haiku)
 
 {{ blocks.haiku_carousel() }}
 </section>

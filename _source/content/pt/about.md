@@ -23,6 +23,8 @@ Em 2026 publiquei o meu primeiro romance, *Nem Todos os Pássaros Querem Voar*, 
 
 **Fotografias e capa, em alta resolução:** [retrato](/assets/press/carmo-meireles-retrato.jpg) · [na natureza](/assets/press/carmo-meireles-natureza.jpg) · [capa do livro](/assets/press/nem-todos-os-passaros-querem-voar-capa.jpg)
 
+{{ blocks.instagram() }}
+
 <h2 id="contacto">Contacto</h2>
 
 Para leituras, colaborações, editoras e imprensa: escreve-me pelo [Instagram]({{ site.links.instagram }}) ou responde a uma das cartas do [Substack]({{ site.links.substack }}).{% if site.links.email %} Email: [{{ site.links.email }}](mailto:{{ site.links.email }}).{% endif %}
