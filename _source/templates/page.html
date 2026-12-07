@@ -60,9 +60,8 @@
     <a class="brand" href="{{ url_for('home') }}"><span class="seal" aria-hidden="true">亀鷺</span><span>{{ site.name }}</span></a>
     <nav class="menu" aria-label="Menu">
       {%- for key, label, href in nav if key != 'home' %}
-      <a href="{{ href }}"{% if key == page %} aria-current="page"{% endif %}>{{ label }}</a>
+      <a href="{{ href }}"{% if key == (current or page) %} aria-current="page"{% endif %}>{{ label }}</a>
       {%- endfor %}
-      <a class="buy" href="{{ site.links.book }}" target="_blank" rel="noopener">{{ t.buy }}</a>
     </nav>
     <nav class="langs" aria-label="{{ t.langs_label }}">
       {%- for l in langs %}

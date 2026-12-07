@@ -78,14 +78,13 @@
     <li>
       <a href="{{ p.url }}">
         {%- if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="320" height="200">{% endif %}
-        <span class="letter-date">{{ t.kind[p.kind] }} · {{ p.date }}</span>
+        <span class="letter-date">{{ sections[p.kind].name[lang] }} · {{ p.date }}</span>
         <span class="letter-title">{{ p.title }}</span>
       </a>
       {%- if p.summary %}<p>{{ p.summary }}</p>{% endif %}
     </li>
     {%- endfor %}
   </ul>
-  {%- if heading and items | length > n %}<p><a href="{{ url_for('writing') }}#cartas">{{ t.all_letters }}</a></p>{% endif %}
 </section>
 {%- endif %}
 {%- endmacro %}

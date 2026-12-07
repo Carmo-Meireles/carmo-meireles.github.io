@@ -9,9 +9,9 @@ description: "The Turtle and the Heron (A tartaruga e a garça): tea tastings, b
 
 {% set puer = img('images/haiga/puer.en.jpg') %}{% if puer %}<figure class="haiga-figure"><img src="{{ puer }}" alt="from fungal earth / the bare oak rises — / pu'er, one more sip" width="802" height="1402" loading="lazy"><figcaption>Tasting No. 04 · Pu'er · haiga drawn by me</figcaption></figure>{% endif %}
 
-## Tea tastings
+## Tea letters
 
-{% if posts | selectattr('kind', 'equalto', 'tea') | list %}{{ blocks.latest_posts(60, kind='tea', heading=False) }}{% else %}
+{% if posts | selectattr('kind', 'equalto', 'tea') | list %}{{ blocks.latest_posts(60, kind='cha', heading=False) }}{% else %}
 - [Tasting No. 01 · Hysson, Gorreana (Azores)](https://carmooo.substack.com/p/prova-n-01-hysson-da-gorreana)
 - Tasting No. 02 · Pai Mu Tan
 - Tasting No. 03 · Matcha, Kagoshima

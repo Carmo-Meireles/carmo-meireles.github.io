@@ -1,0 +1,45 @@
+# The sections of Carmo's Substack (same names and order), used to organise the letters on the site.
+# The build reads each letter's section from Substack. If Substack can't be reached, it uses the
+# list under "letters" below (taken from Substack on 7 Dec 2026), then: title starting with
+# "Prova" or "Chá" -> cha, anything else -> escrita.
+sections:
+  escrita:
+    name: { pt: "Escrita", en: "Writing" }
+    about:
+      pt: "Processo de escrita, publicação, feedback, concursos: tudo o que tem a ver com escrita e criatividade."
+      en: "The writing process, publishing, feedback and contests: everything about writing and creativity."
+  livros:
+    name: { pt: "Leitura", en: "Reading" }
+    about:
+      pt: "Reflexões sobre os livros que leio, citações, comparações e os book clubs de que faço parte."
+      en: "Thoughts on the books I read, quotes, comparisons and the book clubs I belong to."
+  cha:
+    name: { pt: "Chá", en: "Tea" }
+    about:
+      pt: "A minha viagem pelo mundo do chá: provas, workshops, aprendizagens e chás novos."
+      en: "My journey into the world of tea: tastings, workshops, lessons and new teas."
+  nem-todos-os-passaros-querem-voar:
+    name: { pt: "O livro", en: "The book" }
+    about:
+      pt: "Artigos e novidades sobre o meu livro «Nem Todos os Pássaros Querem Voar»."
+      en: "Articles and news about my novel Nem Todos os Pássaros Querem Voar."
+
+letters:
+  prova-n-04-chi-tse-beeng-cha: cha
+  prova-n-03-matcha: cha
+  prova-n-02-pai-mu-tan: cha
+  prova-n-01-hysson-da-gorreana: cha
+  parte-1-resumos-de-como-ler-um-livro: livros
+  nem-todos-os-passaros-querem-voar: nem-todos-os-passaros-querem-voar
+  polinizar-a-imaginacao-para-escrever: nem-todos-os-passaros-querem-voar
+  reflexao-e-conto-parvo-do-evento: escrita
+  exercitar-a-criatividade: nem-todos-os-passaros-querem-voar
+  da-ideia-a-producao: nem-todos-os-passaros-querem-voar
+  cha-cravos-de-abril: cha
+  o-dia-da-terra-o-dia-da-nossa-casa: escrita
+  conto-entre-folhas: escrita
+  2-livros-com-gatos-para-comecar-o: livros
+  honey-tchai: cha
+  enviei-o-livro-para-publicacao: escrita
+  cha-puer-com-lima: cha
+  formulario-feedback-nem-todos-os: escrita

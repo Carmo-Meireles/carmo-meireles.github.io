@@ -182,7 +182,7 @@ h2 { font-size: 1.6rem; font-weight: 500; }
 
 /* Letters as cards that open on this site */
 .letters ul { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
-.letters li img { aspect-ratio: 3 / 2; }
+.letters li img { aspect-ratio: 16 / 9; background: var(--paper-2); }
 .letters li a { display: flex; flex-direction: column; gap: 0.25rem; }
 .letters li img { margin-bottom: 0.4rem; }
 
@@ -215,3 +215,10 @@ h2 { font-size: 1.6rem; font-weight: 500; }
 .subscribe .actions { margin-top: 1rem; }
 .subscribe iframe { display: none; }
 .letter-body img { max-height: 75vh; width: auto; }
+.letter-body h2, .letter-body h3, .letter-body h4 { font-size: 1.3rem; font-weight: 500; margin: 2.2rem 0 0.8rem; }
+.letter-body h5, .letter-body h6 { font-family: var(--serif); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.82rem; font-weight: 500; color: var(--accent-ink); margin: 2rem 0 0.5rem; }
+.letter-body blockquote { margin: 0 0 1rem; padding: 0.2rem 0 0.2rem 1rem; border-left: 2px solid var(--accent-soft); }
+.letter-body blockquote p { margin: 0.3rem 0; }
+.letter-body .pullquote { margin: 2rem 0; font-size: 1.15rem; }
+.letter-body mark { background: none !important; color: inherit !important; }
+.letter-body iframe { max-width: 100%; }

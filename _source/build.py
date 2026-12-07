@@ -23,7 +23,7 @@ from markupsafe import Markup
 SRC = Path(__file__).parent
 ROOT = SRC.parent
 LANGS = ["pt", "en"]  # Japanese will be added later by Carmo
-PAGES = ["home", "writing", "tea", "about"]
+PAGES = ["home", "writing", "reading", "tea", "book", "about"]
 IMG_EXTS = [".jpg", ".jpeg", ".png", ".webp"]
 
 
@@ -35,6 +35,8 @@ site = load("site.yml")
 publications = load("publications.yml").get("publications", [])
 poems = load("poems.yml").get("poems", [])
 insta = load("instagram.yml").get("posts", [])
+_sec = load("sections.yml")
+sections, section_of = _sec.get("sections", {}), _sec.get("letters", {}) or {}
 BASE = site["url"].rstrip("/")
 
 env = Environment(loader=FileSystemLoader(SRC / "templates"), autoescape=select_autoescape(["html"]))
@@ -101,12 +103,62 @@ def split_langs(html):
     return html, ""
 
 
+def drop_elements(html, class_part):
+    """Remove every <div> or <button> whose class contains class_part, with everything inside it."""
+    out, pos = [], 0
+    opener = re.compile(r'<(div|button)\b[^>]*class="[^"]*' + re.escape(class_part) + r'[^"]*"[^>]*>')
+    while True:
+        m = opener.search(html, pos)
+        if not m:
+            out.append(html[pos:])
+            return "".join(out)
+        out.append(html[pos:m.start()])
+        tag, depth, i = m.group(1), 1, m.end()
+        tok = re.compile(r"<(/?)" + tag + r"\b[^>]*>")
+        while depth and (t := tok.search(html, i)):
+            depth += -1 if t.group(1) else 1
+            i = t.end()
+        pos = i
+
+
 def clean_letter(html):
-    """Drop Substack's own buttons and sign-up forms; keep text and images."""
+    """Drop Substack's own sign-up boxes, buttons and image-expand icons; keep text and images."""
+    for part in ("subscription-widget-wrap", "image-link-expand", "button-wrapper"):
+        html = drop_elements(html, part)
     html = re.sub(r"<form\b.*?</form>", "", html, flags=re.S)
     html = re.sub(r'<p class="button-wrapper".*?</p>', "", html, flags=re.S)
-    html = re.sub(r'<div class="subscription-widget[^"]*".*?</div>\s*</div>', "", html, flags=re.S)
     return html
+
+
+def substack_archive():
+    """Section, subtitle and cover of each letter, from Substack's archive. {} if it can't be reached."""
+    import json
+    import urllib.parse
+    import urllib.request
+    base = site["links"]["substack"].rstrip("/")
+    out, cursor = {}, None
+    try:
+        for _ in range(30):
+            url = f"{base}/api/v1/archive?sort=new&search=&limit=12"
+            if cursor:
+                url += "&cursor=" + urllib.parse.quote(cursor)
+            req = urllib.request.Request(url, headers={"User-Agent": "carmo-meireles-site"})
+            data = json.loads(urllib.request.urlopen(req, timeout=20).read())
+            for p in data.get("posts", []):
+                out[p["slug"]] = p
+            cursor = data.get("nextCursor")
+            if not cursor or not data.get("posts"):
+                break
+    except Exception as e:
+        print(f"Substack archive not reached ({e.__class__.__name__}); using sections.yml.")
+    return out
+
+
+def section_for(slug, title, archive):
+    sec = (archive.get(slug) or {}).get("section_slug") or section_of.get(slug)
+    if sec in sections:
+        return sec
+    return "cha" if re.match(r"\W*(prova|ch[aá])\b", title, flags=re.I) else "escrita"
 
 
 def substack_posts(limit=60):
@@ -125,6 +177,7 @@ def substack_posts(limit=60):
 
     feed = site["links"].get("substack_feed")
     try:
+        archive = substack_archive()
         req = urllib.request.Request(feed, headers={"User-Agent": "carmo-meireles-site"})
         root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
         posts = []
@@ -136,14 +189,18 @@ def substack_posts(limit=60):
             title = (item.findtext("title") or "").strip()
             pt, en = split_langs(clean_letter(item.findtext(CONTENT_NS) or ""))
             enc = item.find("enclosure")
+            meta = archive.get(link.rstrip("/").rsplit("/", 1)[-1], {})
+            if meta.get("audience") not in (None, "everyone"):
+                continue  # paid-only letters stay on Substack
+            summary = (meta.get("subtitle") or summary).strip()
             posts.append({
                 "title": title,
                 "slug": link.rstrip("/").rsplit("/", 1)[-1],
                 "link": link,
                 "date": when.strftime("%Y-%m-%d"),
                 "summary": summary,
-                "image": enc.get("url") if enc is not None else "",
-                "kind": "tea" if re.match(r"\W*prova", title, flags=re.I) else "writing",
+                "image": meta.get("cover_image") or (enc.get("url") if enc is not None else ""),
+                "kind": section_for(link.rstrip("/").rsplit("/", 1)[-1], title, archive),
                 "content_pt": pt,
                 "content_en": en,
             })
@@ -153,7 +210,9 @@ def substack_posts(limit=60):
         return posts
     except Exception as e:  # offline or feed down: keep the last copy
         print(f"Substack feed not reached ({e.__class__.__name__}); using the saved copy.")
-        return json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else []
+        import os
+        cache = Path(os.environ.get("SUBSTACK_TEST_FILE") or CACHE)  # test file: never committed
+        return json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else []
 
 
 def letter_url(lang, slug):
@@ -188,7 +247,7 @@ def build():
         ctx_common = dict(
             site=site, lang=lang, t=t, langs=LANGS,
             nav=[(p, t["nav"][p], page_url(lang, p)) for p in PAGES],
-            all_poems=poems, insta=insta, pubs=publications_by_year(), show_pub_page=count_pubs >= 3,
+            all_poems=poems, insta=insta, sections=sections, pubs=publications_by_year(), show_pub_page=count_pubs >= 3,
             posts=posts_for(lang, posts),
             year=date.today().year,
         )
@@ -211,7 +270,8 @@ def build():
         # One page per Substack letter.
         for post in ctx_common["posts"]:
             alternates = {l: BASE + letter_url(l, post["slug"]) for l in LANGS}
-            ctx = dict(ctx_common, page="letter", post=post, alternates=alternates,
+            section_page = {"cha": "tea", "livros": "reading", "nem-todos-os-passaros-querem-voar": "book"}
+            ctx = dict(ctx_common, page="letter", current=section_page.get(post["kind"], "writing"), post=post, alternates=alternates,
                        canonical=alternates[lang], url_for=lambda p, l=lang: page_url(l, p),
                        meta={"title": post["title"], "description": post["summary"]})
             ctx["body"] = Markup(env.get_template("letter.html").render(**ctx))

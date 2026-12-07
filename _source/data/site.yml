@@ -30,15 +30,15 @@ book:
   cover: "images/book.jpg"
 
 slugs:
-  pt: { home: "", writing: "escrita", tea: "cha", about: "sobre", letters: "cartas" }
-  en: { home: "", writing: "writing", tea: "tea", about: "about", letters: "letters" }
+  pt: { home: "", writing: "escrita", reading: "leitura", tea: "cha", book: "livro", about: "sobre", letters: "cartas" }
+  en: { home: "", writing: "writing", reading: "reading", tea: "tea", book: "book", about: "about", letters: "letters" }
 
 text:
   pt:
     lang_name: "Português"
     role: "escritora"
     description: "Carmo Meireles, escritora. Histórias de natureza e de família, haiku e chá. Autora de «Nem Todos os Pássaros Querem Voar»."
-    nav: { home: "Início", writing: "Escrita", tea: "Chá", about: "Sobre" }
+    nav: { home: "Início", writing: "Escrita", reading: "Leitura", tea: "Chá", book: "O livro", about: "Sobre" }
     buy: "Comprar o livro"
     read: "Ler as cartas"
     more_about: "Sobre mim"
@@ -52,7 +52,6 @@ text:
     letters_title: "Cartas"
     letters_intro: "De duas em duas semanas escrevo uma carta sobre chá, livros e escrita. Também as podes receber por email."
     comment: "Comentar no Substack"
-    kind: { tea: "Prova de chá", writing: "Carta" }
     haiku_title: "Haiku"
     prev: "Anterior"
     next: "Seguinte"
@@ -65,7 +64,7 @@ text:
     lang_name: "English"
     role: "writer"
     description: "Carmo Meireles, writer. Stories of nature and family, haiku and tea. Author of the novel Nem Todos os Pássaros Querem Voar (Not All Birds Want to Fly)."
-    nav: { home: "Home", writing: "Writing", tea: "Tea", about: "About" }
+    nav: { home: "Home", writing: "Writing", reading: "Reading", tea: "Tea", book: "The book", about: "About" }
     buy: "Buy the book"
     read: "Read the letters"
     more_about: "About me"
@@ -79,9 +78,8 @@ text:
     letters_title: "Letters"
     letters_intro: "Every two weeks I write a letter about tea, books and writing. You can also get them by email."
     comment: "Comment on Substack"
-    only_pt: "This letter is only in Portuguese for now."
+    only_pt: "This letter is in Portuguese for now; the English version is coming."
     read_pt: "Read it in Portuguese"
-    kind: { tea: "Tea tasting", writing: "Letter" }
     haiku_title: "Haiku"
     prev: "Previous"
     next: "Next"
