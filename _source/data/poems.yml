@@ -31,31 +31,3 @@ poems:
     en: "from fungal earth\nthe bare oak rises —\npu'er, one more sip"
     where: "A tartaruga e a garça, Prova n.º 04"
     date: "2026-12"
-
-  - id: folhas-abertas
-    pt: "as folhas abertas\ncaem no bule sem som —\nsol de novembro"
-    en: "the opened leaves\nfall into the teapot without a sound —\nnovember sun"
-    en_draft: true
-    where: "Instagram @tartarugaeagarca"
-    date: "2026-11"
-
-  - id: toalha-bordada
-    pt: "toalha bordada —\no copo de jeropiga\ncaído na broa"
-    en: "embroidered tablecloth —\nthe glass of jeropiga\ntipped onto the cornbread"
-    en_draft: true
-    where: "Instagram @tartarugaeagarca"
-    date: "2026-11"
-
-  - id: nevoeiro
-    pt: "do nevoeiro\nsurge o cão, com uma folha\nno focinho"
-    en: "out of the fog\nthe dog, with a leaf\non its nose"
-    en_draft: true
-    where: "Instagram @tartarugaeagarca"
-    date: "2026-11"
-
-  - id: queimada
-    pt: "noite de queimada —\no vizinho aquece as mãos\nestalam bolotas"
-    en: "bonfire night —\nmy neighbour warms his hands\nacorns crackle"
-    en_draft: true
-    where: "Instagram @tartarugaeagarca"
-    date: "2026-11"
