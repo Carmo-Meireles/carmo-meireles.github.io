@@ -20,9 +20,6 @@
 <meta property="og:image" content="{{ site.url }}{{ img('images/share.jpg') }}">
 {%- endif %}
 <meta name="twitter:card" content="summary_large_image">
-{%- if lang == 'ja' %}
-<meta name="robots" content="noindex">{# remove once a native speaker has reviewed the Japanese version #}
-{%- endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;600&display=swap">
@@ -74,9 +71,6 @@
     </nav>
   </div>
 </header>
-{%- if lang == 'ja' and t.review_note %}
-<p class="review-note">{{ t.review_note }}</p>
-{%- endif %}
 <main id="main" class="wrap">
 {{ body }}
 </main>

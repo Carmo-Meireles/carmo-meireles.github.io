@@ -8,16 +8,22 @@ Carmo Meireles' writer website (separate from her UX portfolio at mariameireles1
 - Never mix in UX/product design work. Link to the portfolio only if she asks.
 
 ## Keep
-- **Three languages in step.** Any change to a page in `content/pt/` is made in `content/en/` and `content/ja/` in the same commit.
-- **Japanese:** drafted by Claude, not yet reviewed by a native speaker. Until it is, `templates/page.html` keeps `noindex` on Japanese pages and `site.yml` shows `review_note`. Remove both only when Carmo says the review is done.
+- **Two languages in step.** Any change to a page in `content/pt/` is made in `content/en/` in the same commit.
+- **Japanese:** Carmo removed it for now and will add it herself later. Don't add it back unless she asks. Claude's earlier draft (pages, menus, bios) is in commit 99b1358 if she wants a starting point; any Japanese text needs a native speaker's review before it goes live.
 - **English haiku versions** marked `en_draft: true` in `poems.yml` are Claude's drafts; ask Carmo to approve them and then remove the flag.
 - **Signature:** "Carmo Meireles" everywhere; the book cover says "Carmo".
 - **Season colours** follow her calendar: winter until 3 Feb, then spring, summer, autumn (values in `site.yml`).
 - **Publications page:** the list lives on the About page. When `publications.yml` has 3 or more entries, propose a separate page.
 
 ## How to update
+The GitHub Action (`.github/workflows/pages.yml`) builds and deploys on every push to `main`, every morning (to pick up new Substack letters from the RSS feed) and by hand. Pages source must be set to GitHub Actions.
+
 1. Edit `_source/` (data, content, templates) or `assets/css/site.css`.
 2. Run `python3 _source/build.py` from the repository root (needs markdown, jinja2, pyyaml).
-3. Check the pages that changed (screenshot pt, en, ja), then commit `_source/` and the built pages together and push to `main`.
+3. Check the pages that changed (screenshot pt and en), then commit `_source/` and the built pages together and push to `main`.
 
-Typical requests: "fiquei em 2.º no Irish" → add to `publications.yml`; "saiu a prova 04" → add the tasting to the three `tea.md` and its haiku to `poems.yml`; "muda a estação" → `site.yml` → `season`.
+Typical requests: "fiquei em 2.º no Irish" → add to `publications.yml`; "saiu a prova 04" → add the tasting to both `tea.md` and its haiku to `poems.yml`; "muda a estação" → `site.yml` → `season`. Images Carmo sends: portrait → `images/portrait.jpg`; tea haiga or drawings → `images/haiga/<poem id>.jpg`.
+
+The Substack feed can't be reached from Claude's workspace; local builds use the saved copy in `_source/data/substack.json` (created by the Action's build) or show no letters. Don't write that file by hand.
+
+Later, when Carmo asks (not before): add a link from the UX portfolio's Writing page (mariameireles11/mariameireles11.github.io) to this site.

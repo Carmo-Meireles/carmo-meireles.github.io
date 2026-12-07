@@ -22,7 +22,7 @@ from markupsafe import Markup
 
 SRC = Path(__file__).parent
 ROOT = SRC.parent
-LANGS = ["pt", "en", "ja"]
+LANGS = ["pt", "en"]  # Japanese will be added later by Carmo
 PAGES = ["home", "writing", "tea", "about"]
 IMG_EXTS = [".jpg", ".jpeg", ".png", ".webp"]
 
@@ -80,6 +80,62 @@ def read_page(lang, page):
     return meta, body
 
 
+CACHE = SRC / "data" / "substack.json"
+MONTHS = {
+    "pt": ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."],
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+}
+
+
+def substack_posts(limit=6):
+    """Latest Substack letters, read from the RSS feed when the site is built.
+
+    The GitHub Action rebuilds the site every day, so new letters appear on their own.
+    If the feed can't be reached (e.g. building offline), the last saved copy is used.
+    """
+    import json
+    import urllib.request
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    from html import unescape
+
+    feed = site["links"].get("substack_feed")
+    try:
+        req = urllib.request.Request(feed, headers={"User-Agent": "carmo-meireles-site"})
+        root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
+        posts = []
+        for item in root.iter("item"):
+            when = parsedate_to_datetime(item.findtext("pubDate"))
+            text = re.sub(r"<[^>]+>", " ", unescape(item.findtext("description") or ""))
+            text = re.sub(r"\s+", " ", text).strip()
+            if len(text) > 170:
+                text = text[:170].rsplit(" ", 1)[0] + "…"
+            enc = item.find("enclosure")
+            posts.append({
+                "title": (item.findtext("title") or "").strip(),
+                "link": (item.findtext("link") or "").strip(),
+                "date": when.strftime("%Y-%m-%d"),
+                "summary": text,
+                "image": enc.get("url") if enc is not None else "",
+            })
+            if len(posts) >= limit:
+                break
+        CACHE.write_text(json.dumps(posts, ensure_ascii=False, indent=2), encoding="utf-8")
+        return posts
+    except Exception as e:  # offline or feed down: keep the last copy
+        print(f"Substack feed not reached ({e.__class__.__name__}); using the saved copy.")
+        return json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else []
+
+
+def posts_for(lang, posts):
+    out = []
+    for p in posts:
+        y, m, d = p["date"].split("-")
+        date_txt = f"{int(d)} {MONTHS[lang][int(m) - 1]} {y}"
+        out.append(dict(p, date=date_txt))
+    return out
+
+
 def publications_by_year():
     years = {}
     for p in sorted(publications, key=lambda p: str(p.get("date", "")), reverse=True):
@@ -89,6 +145,7 @@ def publications_by_year():
 
 def build():
     count_pubs = len(publications)
+    posts = substack_posts()
     sitemap = []
     for lang in LANGS:
         t = site["text"][lang]
@@ -96,6 +153,7 @@ def build():
             site=site, lang=lang, t=t, langs=LANGS,
             nav=[(p, t["nav"][p], page_url(lang, p)) for p in PAGES],
             all_poems=poems, pubs=publications_by_year(), show_pub_page=count_pubs >= 3,
+            posts=posts_for(lang, posts),
             year=date.today().year,
         )
         for page in PAGES:

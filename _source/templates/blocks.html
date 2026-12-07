@@ -17,7 +17,7 @@
   {%- endif %}
   <div class="book-text">
     <h2 class="book-title"><cite>{{ site.book.title }}</cite></h2>
-    <p class="book-meta">{{ site.book.publisher }}, {{ site.book.year }} · {{ t.published_as }}</p>
+    <p class="book-meta">{{ site.book.publisher }}, {{ site.book.year }}</p>
     {%- if blurb %}<p>{{ blurb }}</p>{% endif %}
     <p><a class="btn" href="{{ site.links.book }}" target="_blank" rel="noopener">{{ t.buy }}</a></p>
   </div>
@@ -61,4 +61,26 @@
   <p>{{ t.subscribe_text }}</p>
   <iframe src="{{ site.links.substack_embed }}" title="Substack" width="480" height="150" loading="lazy"></iframe>
 </aside>
+{%- endmacro %}
+
+{% macro latest_posts(n=3) -%}
+{%- if posts %}
+<section class="letters">
+  <h2>{{ t.latest }}</h2>
+  {%- if t.letters_lang %}<p class="letters-lang">{{ t.letters_lang }}</p>{% endif %}
+  <ul>
+    {%- for p in posts[:n] %}
+    <li>
+      <a href="{{ p.link }}" target="_blank" rel="noopener">
+        {%- if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="320" height="180">{% endif %}
+        <span class="letter-title">{{ p.title }}</span>
+      </a>
+      <span class="letter-date">{{ p.date }}</span>
+      {%- if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <p><a href="{{ site.links.substack }}" target="_blank" rel="noopener">{{ t.all_letters }}</a></p>
+</section>
+{%- endif %}
 {%- endmacro %}

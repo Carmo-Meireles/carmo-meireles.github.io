@@ -17,6 +17,7 @@ links:
   book: "https://cordeldeprata.pt/livraria/nem-todos-os-passaros-querem-voar/"
   substack: "https://carmooo.substack.com/"
   substack_embed: "https://carmooo.substack.com/embed"
+  substack_feed: "https://carmooo.substack.com/feed"
   instagram_tea: "https://www.instagram.com/tartarugaeagarca/"
   instagram: "https://www.instagram.com/carmomeireles11/"
   goodreads: ""        # add the author profile when it exists
@@ -31,7 +32,6 @@ book:
 slugs:
   pt: { home: "", writing: "escrita", tea: "cha", about: "sobre" }
   en: { home: "", writing: "writing", tea: "tea", about: "about" }
-  ja: { home: "", writing: "writing", tea: "tea", about: "about" }
 
 text:
   pt:
@@ -44,8 +44,9 @@ text:
     contact: "Contacto"
     subscribe_title: "Uma carta de duas em duas semanas"
     subscribe_text: "Chá, livros e haiku, ao ritmo das estações. Gratuito."
-    published_as: "Publicado com a assinatura «Carmo»."
     publications: "Publicações e prémios"
+    latest: "Últimas cartas"
+    all_letters: "Todas as cartas no Substack →"
     poem_original: "original"
     footer: "Escrevo devagar, ao ritmo das estações."
     skip: "Saltar para o conteúdo"
@@ -60,26 +61,11 @@ text:
     contact: "Contact"
     subscribe_title: "A letter every two weeks"
     subscribe_text: "Tea, books and haiku, following the seasons. Free."
-    published_as: "Published under the name “Carmo”."
     publications: "Publications and awards"
+    latest: "Latest letters"
+    all_letters: "All letters on Substack →"
+    letters_lang: "The letters are in Portuguese, with an In English section."
     poem_original: "original"
     footer: "I write slowly, following the seasons."
     skip: "Skip to content"
     langs_label: "Languages"
-  ja:
-    lang_name: "日本語"
-    role: "作家"
-    description: "カルモ・メイレレス（作家）。自然と家族の物語、俳句、お茶。小説『Nem Todos os Pássaros Querem Voar（すべての鳥が飛びたいわけではない）』の著者。"
-    nav: { home: "ホーム", writing: "作品", tea: "お茶", about: "プロフィール" }
-    buy: "本を購入する"
-    read: "Substackで読む"
-    contact: "お問い合わせ"
-    subscribe_title: "二週間に一度のお便り"
-    subscribe_text: "お茶と本と俳句を、季節のリズムで。無料です。"
-    published_as: "「Carmo」の名で出版。"
-    publications: "掲載・受賞歴"
-    poem_original: "原文"
-    footer: "季節のリズムで、ゆっくり書いています。"
-    skip: "本文へ移動"
-    langs_label: "言語"
-    review_note: "この日本語版は現在、ネイティブによる校正中です。"

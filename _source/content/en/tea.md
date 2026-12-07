@@ -23,4 +23,6 @@ Every two weeks, a letter with a tea tasting: where the tea comes from, the five
 
 On Saturdays, on [Instagram]({{ site.links.instagram_tea }}), I share *Tea time reading*: what I read and drank during the week.
 
+{{ blocks.latest_posts(3) }}
+
 {{ blocks.subscribe() }}

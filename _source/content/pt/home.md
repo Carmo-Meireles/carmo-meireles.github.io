@@ -27,4 +27,6 @@ Desde outubro de 2026 escrevo um haiku por dia, ao ritmo das estações de Portu
 O meu espaço no Substack, onde escrevo sobre chá, livros, criatividade e haiku. [Saber mais →]({{ url_for('tea') }})
 </section>
 
+{{ blocks.latest_posts(3) }}
+
 {{ blocks.subscribe() }}

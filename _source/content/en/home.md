@@ -27,4 +27,6 @@ Since October 2026 I have written a haiku a day, following the seasons of Portug
 *A tartaruga e a garça* is my space on Substack, where I write about tea, books, creativity and haiku. [Find out more →]({{ url_for('tea') }})
 </section>
 
+{{ blocks.latest_posts(3) }}
+
 {{ blocks.subscribe() }}

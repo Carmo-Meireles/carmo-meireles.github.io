@@ -23,4 +23,6 @@ De duas em duas semanas, uma carta com uma prova de chá: de onde vem o chá, as
 
 Aos sábados, no [Instagram]({{ site.links.instagram_tea }}), partilho o *Tea time reading*: o que li e bebi durante a semana.
 
+{{ blocks.latest_posts(3) }}
+
 {{ blocks.subscribe() }}

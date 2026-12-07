@@ -119,3 +119,14 @@ h3 { font-size: 1.1rem; }
   .book .cover { max-width: 10rem; }
   .menu { width: 100%; }
 }
+
+/* Latest Substack letters (filled in when the site is built) */
+.letters ul { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.25rem; }
+.letters li { display: flex; flex-direction: column; gap: 0.3rem; }
+.letters li a { color: var(--ink); text-decoration: none; }
+.letters li img { border-radius: 4px; margin-bottom: 0.5rem; aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.letter-title { font-family: var(--mincho); font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
+.letters li a:hover .letter-title { color: var(--season); }
+.letter-date { font-size: 0.85rem; color: var(--ink-soft); }
+.letters li p { margin: 0; font-size: 0.98rem; color: var(--ink-soft); }
+.letters-lang { font-size: 0.95rem; color: var(--ink-soft); margin-top: -0.5rem; }
