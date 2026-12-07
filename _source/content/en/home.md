@@ -3,17 +3,17 @@ title: "Home"
 description: "Carmo Meireles, Portuguese writer. Stories of nature and family, haiku and tea. Author of the novel Nem Todos os Pássaros Querem Voar (Cordel d'Prata, 2026)."
 ---
 
-<section class="hero hero-round" markdown="1">
+<section class="hero hero-green" markdown="1">
 <div class="hero-text" markdown="1">
 <p class="kicker">Writer · Leça do Balio, Portugal</p>
 
-# Hi, I’m&nbsp;Carmo.&nbsp;🌻
+# Hi, I’m&nbsp;Carmo.
 
 <p class="hero-sub">I write stories of nature and family, haiku, and about tea.</p>
 
 <p class="actions"><a class="btn" href="{{ url_for('letters') }}">{{ t.read }}</a> <a class="text-link" href="{{ url_for('about') }}">{{ t.more_about }} →</a></p>
 </div>
-{% set ph = img('images/forest-portrait.jpg') %}{% if ph %}<figure class="hero-photo"><img src="{{ ph }}" alt="Carmo Meireles in a wood, looking up at the trees" width="900" height="1125"></figure>{% endif %}
+{% set ph = img('images/forest-portrait.jpg') %}{% if ph %}<figure class="hero-photo pol"><img src="{{ ph }}" alt="Carmo Meireles in a wood, looking up at the trees" width="900" height="1125"></figure>{% endif %}
 </section>
 
 {{ blocks.shortcuts() }}

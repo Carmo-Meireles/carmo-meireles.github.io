@@ -252,3 +252,15 @@ main.wrap { padding-top: 4rem; padding-bottom: 4rem; }
 .sc-title { font-family: var(--mincho); font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
 .sc:hover .sc-title { color: var(--accent-ink); }
 @media (max-width: 40rem) { .shortcuts { grid-template-columns: 1fr; } }
+
+/* Home: season-colour band with a polaroid portrait on the left */
+.hero-green { position: relative; width: 100vw; left: 50%; margin-left: -50vw; margin-top: -4rem; padding: 4rem max(1.5rem, calc(50vw - 23.5rem)); background: var(--season); color: #f6efe4; grid-template-columns: 14rem 1fr; gap: 3rem; }
+.hero-green .hero-photo { order: -1; }
+.hero-green h1 { color: #fff; }
+.hero-green .kicker, .hero-green .hero-sub, .hero-green .text-link { color: #efe6d6; }
+.hero-green .text-link { text-decoration-color: #efe6d6; }
+.hero-green .btn { background: #f6efe4; color: var(--season); }
+.pol { margin: 0; background: #fbf8f2; padding: 0.7rem 0.7rem 2rem; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); transform: rotate(-2.5deg); }
+.pol img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
+.page-home .shortcuts { margin-top: 3rem; }
+@media (max-width: 48rem) { .hero-green { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; padding-bottom: 3rem; } .hero-green .pol { max-width: 11rem; } }
