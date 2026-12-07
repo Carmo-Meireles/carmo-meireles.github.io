@@ -90,6 +90,15 @@ MONTHS = {
 }
 
 
+UA = {"User-Agent": "Mozilla/5.0 (compatible; carmo-meireles-site; +https://carmo-meireles.github.io)", "Accept": "application/rss+xml, application/json, text/xml, */*"}
+
+
+def warn(msg):
+    """Shows in the GitHub Action run as a warning (visible without signing in)."""
+    import os
+    print(("::warning::" if os.environ.get("GITHUB_ACTIONS") else "") + msg)
+
+
 CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}encoded"
 
 
@@ -142,7 +151,7 @@ def substack_archive():
             url = f"{base}/api/v1/archive?sort=new&search=&limit=12"
             if cursor:
                 url += "&cursor=" + urllib.parse.quote(cursor)
-            req = urllib.request.Request(url, headers={"User-Agent": "carmo-meireles-site"})
+            req = urllib.request.Request(url, headers=UA)
             data = json.loads(urllib.request.urlopen(req, timeout=20).read())
             for p in data.get("posts", []):
                 out[p["slug"]] = p
@@ -150,7 +159,7 @@ def substack_archive():
             if not cursor or not data.get("posts"):
                 break
     except Exception as e:
-        print(f"Substack archive not reached ({e.__class__.__name__}); using sections.yml.")
+        warn(f"Substack archive not reached ({e.__class__.__name__}: {e}); using sections.yml.")
     return out
 
 
@@ -178,7 +187,7 @@ def substack_posts(limit=60):
     feed = site["links"].get("substack_feed")
     try:
         archive = substack_archive()
-        req = urllib.request.Request(feed, headers={"User-Agent": "carmo-meireles-site"})
+        req = urllib.request.Request(feed, headers=UA)
         root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
         posts = []
         for item in root.iter("item"):
@@ -209,7 +218,7 @@ def substack_posts(limit=60):
         CACHE.write_text(json.dumps(posts, ensure_ascii=False, indent=2), encoding="utf-8")
         return posts
     except Exception as e:  # offline or feed down: keep the last copy
-        print(f"Substack feed not reached ({e.__class__.__name__}); using the saved copy.")
+        warn(f"Substack feed not reached ({e.__class__.__name__}: {e}); using the saved copy.")
         import os
         cache = Path(os.environ.get("SUBSTACK_TEST_FILE") or CACHE)  # test file: never committed
         return json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else []
@@ -302,7 +311,7 @@ def build():
         encoding="utf-8",
     )
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-    print(f"Built {len(LANGS) * (len(PAGES) + len(posts))} pages ({len(posts)} letters) for {BASE}")
+    warn(f"Built {len(LANGS) * (len(PAGES) + len(posts))} pages ({len(posts)} letters) for {BASE}")
 
 
 if __name__ == "__main__":
