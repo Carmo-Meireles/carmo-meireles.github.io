@@ -60,10 +60,33 @@ h3 { font-size: 1.1rem; }
 .kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.75rem; }
 .lang-ja .kicker { text-transform: none; letter-spacing: 0.05em; }
 
-/* Hero */
-.hero { padding: 1.5rem 0 1rem; }
-.hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 400; max-width: 34rem; }
+/* Hero: name big, sentence smaller, photo beside the text.
+   Three layouts to choose from: hero-side (photo beside), hero-arch (arched photo on the left), hero-round (small round photo). */
+.hero { display: grid; gap: 2.25rem; align-items: center; padding: 1.5rem 0 0.5rem; }
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 2.9rem); font-weight: 400; margin: 0 0 0.75rem; }
 .hero h1::before { display: none; }
+.hero-sub { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); margin: 0; max-width: 28rem; }
+.hero-photo { margin: 0; }
+.hero-photo img { width: 100%; object-fit: cover; }
+
+.hero-side { grid-template-columns: 1.35fr 1fr; }
+.hero-side .hero-photo img { aspect-ratio: 4 / 5; border-radius: 6px; }
+
+.hero-arch { grid-template-columns: 1fr 1.4fr; }
+.hero-arch .hero-photo { order: -1; }
+.hero-arch .hero-photo img { aspect-ratio: 3 / 4; border-radius: 999px 999px 6px 6px; }
+
+.hero-round { grid-template-columns: auto 1fr; gap: 1.75rem; }
+.hero-round .hero-photo { order: -1; width: 9.5rem; }
+.hero-round .hero-photo img { aspect-ratio: 1; border-radius: 50%; object-position: 30% 30%; }
+
+@media (max-width: 40rem) {
+  .hero-side, .hero-arch { grid-template-columns: 1fr; }
+  .hero-side .hero-photo, .hero-arch .hero-photo { max-width: 15rem; }
+  .hero-arch .hero-photo { order: 0; }
+  .hero-round { grid-template-columns: 1fr; }
+  .hero-round .hero-photo { width: 7.5rem; }
+}
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0; }
@@ -139,4 +162,3 @@ h3 { font-size: 1.1rem; }
 /* Photos */
 .photo { margin: 2rem 0; }
 .photo img { width: 100%; border-radius: 6px; }
-.page-home .photo { margin-top: 2.5rem; }

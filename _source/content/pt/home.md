@@ -3,15 +3,18 @@ title: "Início"
 description: "Carmo Meireles, escritora. Histórias de natureza e de família, haiku e chá. Autora de «Nem Todos os Pássaros Querem Voar» (Cordel d'Prata, 2026)."
 ---
 
-<section class="hero" markdown="1">
+<section class="hero hero-side" markdown="1">
+<div class="hero-text" markdown="1">
 <p class="kicker">Escritora · Leça do Balio</p>
 
-# Olá, sou a Carmo. Escrevo histórias de natureza e de família, haiku e sobre chá. 🌻
+# Olá, sou a&nbsp;Carmo.&nbsp;🌻
+
+<p class="hero-sub">Escrevo histórias de natureza e de família, haiku e sobre chá.</p>
 
 {{ blocks.actions() }}
+</div>
+{% set ph = img('images/forest-portrait.jpg') %}{% if ph %}<figure class="hero-photo"><img src="{{ ph }}" alt="Carmo Meireles numa mata, a olhar para as copas das árvores" width="900" height="1125"></figure>{% endif %}
 </section>
-
-{% set ph = img('images/forest.jpg') %}{% if ph %}<figure class="photo"><img src="{{ ph }}" alt="Carmo Meireles numa mata, a olhar para as copas das árvores" width="1600" height="1067"></figure>{% endif %}
 
 {{ blocks.book("A história de duas irmãs-pássaro separadas no dia em que aprendem a voar. O meu primeiro romance.") }}
 
