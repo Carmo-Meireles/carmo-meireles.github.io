@@ -11,6 +11,8 @@ description: "Carmo Meireles, escritora. Histórias de natureza e de família, h
 {{ blocks.actions() }}
 </section>
 
+{% set ph = img('images/forest.jpg') %}{% if ph %}<figure class="photo"><img src="{{ ph }}" alt="Carmo Meireles numa mata, a olhar para as copas das árvores" width="1600" height="1067"></figure>{% endif %}
+
 {{ blocks.book("A história de duas irmãs-pássaro separadas no dia em que aprendem a voar. O meu primeiro romance.") }}
 
 <section class="feature" markdown="1">

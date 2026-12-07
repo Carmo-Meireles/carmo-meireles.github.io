@@ -11,6 +11,8 @@ description: "Carmo Meireles, Portuguese writer. Stories of nature and family, h
 {{ blocks.actions() }}
 </section>
 
+{% set ph = img('images/forest.jpg') %}{% if ph %}<figure class="photo"><img src="{{ ph }}" alt="Carmo Meireles in a wood, looking up at the trees" width="1600" height="1067"></figure>{% endif %}
+
 {{ blocks.book("Two bird sisters are separated on the day they learn to fly. My first novel, written in Portuguese.") }}
 
 <section class="feature" markdown="1">

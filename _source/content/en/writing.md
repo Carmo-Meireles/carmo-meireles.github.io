@@ -5,6 +5,8 @@ description: "Books and poetry by Carmo Meireles: the novel Nem Todos os Pássar
 
 # Writing
 
+{% set ph = img('images/reading.jpg') %}{% if ph %}<figure class="photo"><img src="{{ ph }}" alt="Carmo Meireles reading, sitting on sunlit wooden steps" width="1600" height="1066"></figure>{% endif %}
+
 ## Novel
 
 {{ blocks.book("Two bird sisters are separated on the day they learn to fly. A story of nature and family, written in Portuguese.") }}

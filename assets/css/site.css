@@ -135,3 +135,8 @@ h3 { font-size: 1.1rem; }
 .poem.haiga { padding: 0 0 0.9rem; background: transparent; border-left: 0; }
 .poem.haiga img { margin: 0 0 0.6rem; width: 100%; border-radius: 6px; box-shadow: 0 6px 18px rgba(47, 42, 34, 0.12); }
 .poem.haiga .haiku.original, .poem.haiga figcaption { padding: 0 0.2rem; }
+
+/* Photos */
+.photo { margin: 2rem 0; }
+.photo img { width: 100%; border-radius: 6px; }
+.page-home .photo { margin-top: 2.5rem; }
