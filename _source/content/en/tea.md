@@ -16,8 +16,9 @@ Every two weeks, a letter with a tea tasting: where the tea comes from, the five
 - [Tasting No. 01 · Hysson, Gorreana (Azores)](https://carmooo.substack.com/p/prova-n-01-hysson-da-gorreana)
 - Tasting No. 02 · Pai Mu Tan
 - Tasting No. 03 · Matcha, Kagoshima
+- Tasting No. 04 · Pu'er
 
-{{ blocks.poems(["gorreana", "pai-mu-tan", "matcha"]) }}
+{{ blocks.poems(["gorreana", "pai-mu-tan", "matcha", "puer"]) }}
 
 ## Tea time reading
 

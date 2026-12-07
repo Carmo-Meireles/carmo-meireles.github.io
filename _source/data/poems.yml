@@ -2,7 +2,8 @@
 # An unpublished poem must never go here: once it is on this site it is no longer
 # "unpublished" and can't be sent to most contests.
 #
-# Each poem: pt (original), en, ja (only after a native speaker has reviewed it),
+# Each poem: pt (original), en,
+# Haiga images: images/haiga/<id>.pt.jpg and <id>.en.jpg (one per language, with the poem written on it).
 # where (where it was first published), date (YYYY-MM), en_draft: true while the
 # English version is still a draft Carmo hasn't approved.
 
@@ -21,9 +22,15 @@ poems:
 
   - id: matcha
     pt: "um sol de novembro —\nno chawan, o verde-musgo\nmove-se em espuma"
-    en: "november sun —\nin the chawan, moss green\nstirs into foam"
+    en: "November sun —\nin the chawan, moss green\nstirs into foam"
     where: "A tartaruga e a garça, Prova n.º 03"
     date: "2026-11"
+
+  - id: puer
+    pt: "da terra com fungos\nbrota o carvalho despido —\npu'er, mais um gole"
+    en: "from fungal earth\nthe bare oak rises —\npu'er, one more sip"
+    where: "A tartaruga e a garça, Prova n.º 04"
+    date: "2026-12"
 
   - id: folhas-abertas
     pt: "as folhas abertas\ncaem no bule sem som —\nsol de novembro"

@@ -27,13 +27,16 @@
 {% macro poems(ids=None) -%}
 <div class="poems">
   {%- for p in all_poems if not ids or p.id in ids %}
-  <figure class="poem">
-    {%- set shot = img('images/haiga/' ~ p.id ~ '.jpg') %}
-    {%- if shot %}<img src="{{ shot }}" alt="" loading="lazy">{% endif %}
-    {%- if lang == 'pt' %}
-    <p class="haiku" lang="pt">{{ p.pt | replace('\n', '<br>') | safe }}</p>
+  {%- set text = p[lang] if p[lang] else p.en %}
+  {%- set shot = img('images/haiga/' ~ p.id ~ '.' ~ lang ~ '.jpg') or img('images/haiga/' ~ p.id ~ '.jpg') %}
+  <figure class="poem{% if shot %} haiga{% endif %}">
+    {%- if shot %}
+    {# The poem is written on the image: the alt text gives it to screen readers and search engines. #}
+    <img src="{{ shot }}" alt="{{ text | replace('\n', ' / ') }}" loading="lazy">
     {%- else %}
-    <p class="haiku">{{ (p[lang] if p[lang] else p.en) | replace('\n', '<br>') | safe }}</p>
+    <p class="haiku"{% if lang == 'pt' %} lang="pt"{% endif %}>{{ text | replace('\n', '<br>') | safe }}</p>
+    {%- endif %}
+    {%- if lang != 'pt' %}
     <p class="haiku original" lang="pt"><span class="label">{{ t.poem_original }}</span> {{ p.pt | replace('\n', ' / ') }}</p>
     {%- endif %}
     <figcaption>{{ p.where }}, {{ p.date[:4] }}</figcaption>

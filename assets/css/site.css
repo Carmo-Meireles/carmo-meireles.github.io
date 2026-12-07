@@ -130,3 +130,8 @@ h3 { font-size: 1.1rem; }
 .letter-date { font-size: 0.85rem; color: var(--ink-soft); }
 .letters li p { margin: 0; font-size: 0.98rem; color: var(--ink-soft); }
 .letters-lang { font-size: 0.95rem; color: var(--ink-soft); margin-top: -0.5rem; }
+
+/* Haiga: the poem is part of the image */
+.poem.haiga { padding: 0 0 0.9rem; background: transparent; border-left: 0; }
+.poem.haiga img { margin: 0 0 0.6rem; width: 100%; border-radius: 6px; box-shadow: 0 6px 18px rgba(47, 42, 34, 0.12); }
+.poem.haiga .haiku.original, .poem.haiga figcaption { padding: 0 0.2rem; }

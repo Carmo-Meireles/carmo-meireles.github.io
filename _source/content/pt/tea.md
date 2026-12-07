@@ -16,8 +16,9 @@ De duas em duas semanas, uma carta com uma prova de chá: de onde vem o chá, as
 - [Prova n.º 01 · Hysson, Gorreana (Açores)](https://carmooo.substack.com/p/prova-n-01-hysson-da-gorreana)
 - Prova n.º 02 · Pai Mu Tan
 - Prova n.º 03 · Matcha, Kagoshima
+- Prova n.º 04 · Pu'er
 
-{{ blocks.poems(["gorreana", "pai-mu-tan", "matcha"]) }}
+{{ blocks.poems(["gorreana", "pai-mu-tan", "matcha", "puer"]) }}
 
 ## Tea time reading
 
