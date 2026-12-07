@@ -224,3 +224,10 @@ h2 { font-size: 1.6rem; font-weight: 500; }
 .letter-body .pullquote { margin: 2rem 0; font-size: 1.15rem; }
 .letter-body mark { background: none !important; color: inherit !important; }
 .letter-body iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+
+/* Space under the menu (main.wrap: .wrap's padding was overriding main's) */
+main.wrap { padding-top: 4rem; padding-bottom: 4rem; }
+/* Home: small round portrait on the left */
+.hero-round { grid-template-columns: 11rem 1fr; gap: 2.5rem; padding: 0 0 1rem; }
+.hero-round .hero-photo { width: 11rem; }
+@media (max-width: 40rem) { .hero-round { grid-template-columns: 1fr; } .hero-round .hero-photo { width: 8rem; } }

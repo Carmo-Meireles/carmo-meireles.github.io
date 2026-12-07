@@ -3,7 +3,7 @@ title: "Início"
 description: "Carmo Meireles, escritora. Histórias de natureza e de família, haiku e chá. Autora de «Nem Todos os Pássaros Querem Voar» (Cordel d'Prata, 2026)."
 ---
 
-<section class="hero hero-arch" markdown="1">
+<section class="hero hero-round" markdown="1">
 <div class="hero-text" markdown="1">
 <p class="kicker">Escritora · Leça do Balio</p>
 

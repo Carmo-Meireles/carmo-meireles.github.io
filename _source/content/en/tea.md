@@ -22,6 +22,6 @@ description: "The Turtle and the Heron (A tartaruga e a garça): tea tastings, b
 
 {{ blocks.haiku_carousel(["gorreana", "pai-mu-tan", "matcha", "puer"]) }}
 
-{{ blocks.instagram() }}
+{{ blocks.instagram("tea") }}
 
 {{ blocks.subscribe() }}

@@ -22,6 +22,6 @@ description: "A tartaruga e a garça: provas de chá, livros e haiku de Carmo Me
 
 {{ blocks.haiku_carousel(["gorreana", "pai-mu-tan", "matcha", "puer"]) }}
 
-{{ blocks.instagram() }}
+{{ blocks.instagram("tea") }}
 
 {{ blocks.subscribe() }}

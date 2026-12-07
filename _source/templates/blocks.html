@@ -119,17 +119,19 @@ document.querySelectorAll('[data-carousel]').forEach(function (c) {
 </script>
 {%- endmacro %}
 
-{% macro instagram() -%}
+{% macro instagram(which="personal") -%}
 {# Posts Carmo chooses to show, listed in data/instagram.yml (image + link). #}
-{%- if insta %}
+{%- set items = insta[which] or [] %}
+{%- set profile = site.links.instagram_tea if which == "tea" else site.links.instagram %}
+{%- if items %}
 <section class="insta">
   <h2>{{ t.insta_title }}</h2>
   <ul>
-    {%- for i in insta %}{% set im = img(i.image) %}{% if im %}
-    <li><a href="{{ i.link or site.links.instagram }}" target="_blank" rel="noopener"><img src="{{ im }}" alt="{{ i.alt[lang] if i.alt else '' }}" loading="lazy"></a></li>
+    {%- for i in items %}{% set im = img(i.image) %}{% if im %}
+    <li><a href="{{ i.link or profile }}" target="_blank" rel="noopener"><img src="{{ im }}" alt="{{ i.alt[lang] if i.alt else '' }}" loading="lazy"></a></li>
     {%- endif %}{% endfor %}
   </ul>
-  <p><a href="{{ site.links.instagram }}" target="_blank" rel="noopener">@carmomeireles11 →</a></p>
+  <p><a href="{{ profile }}" target="_blank" rel="noopener">@{{ profile.rstrip('/').rsplit('/', 1)[-1] }} →</a></p>
 </section>
 {%- endif %}
 {%- endmacro %}

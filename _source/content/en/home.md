@@ -3,7 +3,7 @@ title: "Home"
 description: "Carmo Meireles, Portuguese writer. Stories of nature and family, haiku and tea. Author of the novel Nem Todos os Pássaros Querem Voar (Cordel d'Prata, 2026)."
 ---
 
-<section class="hero hero-arch" markdown="1">
+<section class="hero hero-round" markdown="1">
 <div class="hero-text" markdown="1">
 <p class="kicker">Writer · Leça do Balio, Portugal</p>
 

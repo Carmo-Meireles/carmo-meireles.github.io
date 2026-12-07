@@ -1,7 +1,7 @@
 # Instagram posts shown on the site (Instagram doesn't let a site read them on its own).
 # Images are saved in images/instagram/ (taken from Carmo's public profile @carmomeireles11).
 # Only posts already published on Instagram. Nothing unpublished.
-posts:
+personal:
   - image: images/instagram/DglMgaiDTkY.jpg
     link: https://www.instagram.com/p/DglMgaiDTkY/
     alt: { pt: "Bolo de pu-erh partido ao meio; Prova n.º 04", en: "A pu-erh tea cake broken in half; Tasting No. 04" }
@@ -20,3 +20,24 @@ posts:
   - image: images/instagram/DYzu_UNl1jF.jpg
     link: https://www.instagram.com/p/DYzu_UNl1jF/
     alt: { pt: "Carmo entre árvores; sobre a autora", en: "Carmo among trees; about the author" }
+
+# A tartaruga e a garça (@tartarugaeagarca): shown on the Tea page only.
+tea:
+  - image: images/instagram/tartaruga/DgchzeEiCSe.jpg
+    link: https://www.instagram.com/p/DgchzeEiCSe/
+    alt: { pt: "Prova n.º 04: bolo de pu-erh de Yunnan", en: "Tasting No. 04: a Yunnan pu-erh cake" }
+  - image: images/instagram/tartaruga/DgcrpEfIygz.jpg
+    link: https://www.instagram.com/p/DgcrpEfIygz/
+    alt: { pt: "Haiga do pu'er: carvalho despido desenhado", en: "Pu'er haiga: a drawn bare oak" }
+  - image: images/instagram/tartaruga/DgaY3ybDZsX.jpg
+    link: https://www.instagram.com/p/DgaY3ybDZsX/
+    alt: { pt: "Prova n.º 03: matcha de Kagoshima", en: "Tasting No. 03: Kagoshima matcha" }
+  - image: images/instagram/tartaruga/DgaZAGrtO1h.jpg
+    link: https://www.instagram.com/p/DgaZAGrtO1h/
+    alt: { pt: "Haiku da prova de matcha", en: "The matcha tasting haiku" }
+  - image: images/instagram/tartaruga/DgaSya9Num9.jpg
+    link: https://www.instagram.com/p/DgaSya9Num9/
+    alt: { pt: "Haiku da prova de Pai Mu Tan", en: "The Pai Mu Tan tasting haiku" }
+  - image: images/instagram/tartaruga/DgaYqthDbU0.jpg
+    link: https://www.instagram.com/p/DgaYqthDbU0/
+    alt: { pt: "Tea time reading, 22 a 28 de novembro", en: "Tea time reading, 22–28 November" }

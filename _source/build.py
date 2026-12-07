@@ -34,7 +34,7 @@ def load(name):
 site = load("site.yml")
 publications = load("publications.yml").get("publications", [])
 poems = load("poems.yml").get("poems", [])
-insta = load("instagram.yml").get("posts", [])
+insta = load("instagram.yml")
 _sec = load("sections.yml")
 sections, section_of = _sec.get("sections", {}), _sec.get("letters", {}) or {}
 BASE = site["url"].rstrip("/")
