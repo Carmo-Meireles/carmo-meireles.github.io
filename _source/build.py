@@ -66,6 +66,9 @@ def find_image(path):
 
 
 env.globals["img"] = find_image
+# Changes whenever the stylesheet changes, so browsers fetch the new one.
+import hashlib
+env.globals["css_version"] = hashlib.sha1((ROOT / "assets/css/site.css").read_bytes()).hexdigest()[:8]
 
 
 def page_url(lang, page):
