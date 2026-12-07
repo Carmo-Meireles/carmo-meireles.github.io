@@ -11,7 +11,7 @@ description: "A tartaruga e a garça: provas de chá, livros e haiku de Carmo Me
 
 ## Cartas sobre chá
 
-{% if posts | selectattr('kind', 'equalto', 'tea') | list %}{{ blocks.latest_posts(60, kind='cha', heading=False) }}{% else %}
+{% if posts | selectattr('kind', 'equalto', 'cha') | list %}{{ blocks.latest_posts(60, kind='cha', heading=False) }}{% else %}
 - [Prova n.º 01 · Hysson, Gorreana (Açores)](https://carmooo.substack.com/p/prova-n-01-hysson-da-gorreana)
 - Prova n.º 02 · Pai Mu Tan
 - Prova n.º 03 · Matcha, Kagoshima

@@ -11,7 +11,7 @@ description: "The Turtle and the Heron (A tartaruga e a garça): tea tastings, b
 
 ## Tea letters
 
-{% if posts | selectattr('kind', 'equalto', 'tea') | list %}{{ blocks.latest_posts(60, kind='cha', heading=False) }}{% else %}
+{% if posts | selectattr('kind', 'equalto', 'cha') | list %}{{ blocks.latest_posts(60, kind='cha', heading=False) }}{% else %}
 - [Tasting No. 01 · Hysson, Gorreana (Azores)](https://carmooo.substack.com/p/prova-n-01-hysson-da-gorreana)
 - Tasting No. 02 · Pai Mu Tan
 - Tasting No. 03 · Matcha, Kagoshima
