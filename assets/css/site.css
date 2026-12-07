@@ -184,6 +184,7 @@ h2 { font-size: 1.6rem; font-weight: 500; }
 .letters ul { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
 .letters li img { aspect-ratio: 1 / 1; object-fit: cover; object-position: center; background: var(--paper-2); }
 .letters li img.crop-left { object-position: left center; }
+.letters li img.crop-right { object-position: right center; }
 .letters li a { display: flex; flex-direction: column; gap: 0.25rem; }
 .letters li img { margin-bottom: 0.4rem; }
 
