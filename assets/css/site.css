@@ -78,32 +78,15 @@ h3 { font-size: 1.1rem; }
 
 /* B · arch: photo on the left, like a window, with a second arch drawn behind it and the seal */
 .hero-arch { grid-template-columns: minmax(0, 22rem) 1fr; }
-.hero-arch .hero-photo { order: -1; margin: 0 1.1rem 1.1rem 0; }
+.hero-arch .hero-photo { order: -1; }
 .hero-arch .hero-photo img { aspect-ratio: 3 / 4; border-radius: 999px 999px 6px 6px; }
-.hero-arch .hero-photo::before {
-  content: ""; position: absolute; inset: 1.1rem -1.1rem -1.1rem 1.1rem;
-  border: 1.5px solid var(--accent); border-radius: 999px 999px 6px 6px;
-}
-.stamp {
-  position: absolute; z-index: 2; right: -1.6rem; bottom: 2.2rem;
-  display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
-  font-family: var(--mincho); font-size: 1.6rem; line-height: 1; color: var(--accent-ink);
-}
-.stamp span { writing-mode: vertical-rl; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--paper); background: var(--accent); border-radius: 3px; padding: 0.35em 0.2em; }
 
 /* Other hero layouts kept for comparison */
 .hero-side { grid-template-columns: 1.35fr 1fr; }
 .hero-side .hero-photo img { aspect-ratio: 4 / 5; border-radius: 6px; }
-.hero-side .stamp, .hero-round .stamp { display: none; }
 .hero-round { grid-template-columns: auto 1fr; gap: 1.75rem; }
 .hero-round .hero-photo { order: -1; width: 9.5rem; }
 .hero-round .hero-photo img { aspect-ratio: 1; border-radius: 50%; }
-
-/* Home: book and haiku side by side */
-.home-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.5rem; align-items: start; margin-top: 3.5rem; }
-.home-grid .book { margin: 0; }
-.home-grid .feature h2 { margin-top: 0; }
-.home-grid .poems { grid-template-columns: 1fr; max-width: 20rem; }
 
 /* Book */
 .book { display: grid; grid-template-columns: minmax(0, 11rem) 1fr; gap: 1.75rem; align-items: start; margin: 3rem 0; padding: 1.75rem; background: var(--paper-2); border-radius: 6px; max-width: 52rem; }
@@ -161,8 +144,7 @@ h3 { font-size: 1.1rem; }
 .root-choice { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 
 @media (max-width: 52rem) {
-  .home-grid, .subscribe { grid-template-columns: 1fr; }
-  .home-grid .poems { max-width: 22rem; }
+  .subscribe { grid-template-columns: 1fr; }
 }
 @media (max-width: 40rem) {
   body { font-size: 1.1rem; }
@@ -170,16 +152,15 @@ h3 { font-size: 1.1rem; }
   .hero { gap: 2.25rem; }
   .hero-arch, .hero-side, .hero-round { grid-template-columns: 1fr; }
   .hero-arch .hero-photo { order: 0; max-width: 15rem; }
-  .stamp { right: -1.4rem; }
   .book { grid-template-columns: 1fr; }
   .book .cover { max-width: 10rem; }
   .menu { width: 100%; }
   .page-writing .photo img { aspect-ratio: 4 / 3; }
 }
 
-/* Home: left column = book + Substack project, right column = haiku */
-.home-main .tartaruga h2 { margin-top: 2.5rem; }
-.home-grid > .feature .poems { max-width: 18rem; }
 
 /* Keyboard focus: always visible */
 a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Home: single column; the haiga is shown whole and small */
+.page-home .poems { grid-template-columns: minmax(0, 20rem); }
