@@ -1,0 +1,54 @@
+# ONLY poems that are already published (Substack, Instagram, a journal, a contest result).
+# An unpublished poem must never go here: once it is on this site it is no longer
+# "unpublished" and can't be sent to most contests.
+#
+# Each poem: pt (original), en, ja (only after a native speaker has reviewed it),
+# where (where it was first published), date (YYYY-MM), en_draft: true while the
+# English version is still a draft Carmo hasn't approved.
+
+poems:
+  - id: gorreana
+    pt: "o vento salgado\nsopra-te na rocha morna —\ndoce Gorreana"
+    en: "salt wind\nblowing on you, warm rock —\nsweet Gorreana"
+    where: "A tartaruga e a garça, Prova n.º 01"
+    date: "2026-11"
+
+  - id: pai-mu-tan
+    pt: "a lareira estala —\nagarro na tua chávena\nnos lábios, o mel"
+    en: "the fire crackles —\nI reach for your cup\nhoney on my lips"
+    where: "A tartaruga e a garça, Prova n.º 02"
+    date: "2026-11"
+
+  - id: matcha
+    pt: "um sol de novembro —\nno chawan, o verde-musgo\nmove-se em espuma"
+    en: "november sun —\nin the chawan, moss green\nstirs into foam"
+    where: "A tartaruga e a garça, Prova n.º 03"
+    date: "2026-11"
+
+  - id: folhas-abertas
+    pt: "as folhas abertas\ncaem no bule sem som —\nsol de novembro"
+    en: "the opened leaves\nfall into the teapot without a sound —\nnovember sun"
+    en_draft: true
+    where: "Instagram @tartarugaeagarca"
+    date: "2026-11"
+
+  - id: toalha-bordada
+    pt: "toalha bordada —\no copo de jeropiga\ncaído na broa"
+    en: "embroidered tablecloth —\nthe glass of jeropiga\ntipped onto the cornbread"
+    en_draft: true
+    where: "Instagram @tartarugaeagarca"
+    date: "2026-11"
+
+  - id: nevoeiro
+    pt: "do nevoeiro\nsurge o cão, com uma folha\nno focinho"
+    en: "out of the fog\nthe dog, with a leaf\non its nose"
+    en_draft: true
+    where: "Instagram @tartarugaeagarca"
+    date: "2026-11"
+
+  - id: queimada
+    pt: "noite de queimada —\no vizinho aquece as mãos\nestalam bolotas"
+    en: "bonfire night —\nmy neighbour warms his hands\nacorns crackle"
+    en_draft: true
+    where: "Instagram @tartarugaeagarca"
+    date: "2026-11"

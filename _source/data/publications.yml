@@ -1,0 +1,17 @@
+# One entry per publication, prize, shortlist or residency. Newest first is automatic.
+# The site shows a separate "Publications" page once there are 3 or more entries;
+# until then the list lives on the About page.
+#
+# Fields: date (YYYY or YYYY-MM), type (book | journal | prize | residency),
+# title, where, link (optional), and the same title in en / ja if it changes.
+
+publications:
+  - date: "2026"
+    type: book
+    title: "Nem Todos os Pássaros Querem Voar"
+    where: "Cordel d'Prata"
+    link: "https://cordeldeprata.pt/livraria/nem-todos-os-passaros-querem-voar/"
+    note:
+      pt: "romance"
+      en: "novel (in Portuguese)"
+      ja: "小説（ポルトガル語）"

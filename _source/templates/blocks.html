@@ -1,0 +1,64 @@
+{# Blocks the page texts can use: {{ blocks.actions() }}, {{ blocks.book() }}, {{ blocks.poems() }},
+   {{ blocks.publications() }}, {{ blocks.subscribe() }}. Images that don't exist yet are simply left out. #}
+
+{% macro actions() -%}
+<p class="actions">
+  <a class="btn" href="{{ site.links.book }}" target="_blank" rel="noopener">{{ t.buy }}</a>
+  <a class="btn ghost" href="{{ site.links.substack }}" target="_blank" rel="noopener">{{ t.read }}</a>
+  <a class="btn ghost" href="{{ url_for('about') }}#contacto">{{ t.contact }}</a>
+</p>
+{%- endmacro %}
+
+{% macro book(blurb) -%}
+<div class="book">
+  {%- set cover = img(site.book.cover) %}
+  {%- if cover %}
+  <a class="cover" href="{{ site.links.book }}" target="_blank" rel="noopener"><img src="{{ cover }}" width="350" height="550" alt="{{ site.book.title }}" loading="lazy"></a>
+  {%- endif %}
+  <div class="book-text">
+    <h2 class="book-title"><cite>{{ site.book.title }}</cite></h2>
+    <p class="book-meta">{{ site.book.publisher }}, {{ site.book.year }} · {{ t.published_as }}</p>
+    {%- if blurb %}<p>{{ blurb }}</p>{% endif %}
+    <p><a class="btn" href="{{ site.links.book }}" target="_blank" rel="noopener">{{ t.buy }}</a></p>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro poems(ids=None) -%}
+<div class="poems">
+  {%- for p in all_poems if not ids or p.id in ids %}
+  <figure class="poem">
+    {%- set shot = img('images/haiga/' ~ p.id ~ '.jpg') %}
+    {%- if shot %}<img src="{{ shot }}" alt="" loading="lazy">{% endif %}
+    {%- if lang == 'pt' %}
+    <p class="haiku" lang="pt">{{ p.pt | replace('\n', '<br>') | safe }}</p>
+    {%- else %}
+    <p class="haiku">{{ (p[lang] if p[lang] else p.en) | replace('\n', '<br>') | safe }}</p>
+    <p class="haiku original" lang="pt"><span class="label">{{ t.poem_original }}</span> {{ p.pt | replace('\n', ' / ') }}</p>
+    {%- endif %}
+    <figcaption>{{ p.where }}, {{ p.date[:4] }}</figcaption>
+  </figure>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{% macro publications() -%}
+<div class="pubs">
+  {%- for y, items in pubs.items() %}
+  <h3 class="pub-year">{{ y }}</h3>
+  <ul>
+    {%- for p in items %}
+    <li>{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener"><cite>{{ p.title }}</cite></a>{% else %}<cite>{{ p.title }}</cite>{% endif %}, {{ p.where }}{% if p.note and p.note[lang] %} · {{ p.note[lang] }}{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{% macro subscribe() -%}
+<aside class="subscribe">
+  <h2>{{ t.subscribe_title }}</h2>
+  <p>{{ t.subscribe_text }}</p>
+  <iframe src="{{ site.links.substack_embed }}" title="Substack" width="480" height="150" loading="lazy"></iframe>
+</aside>
+{%- endmacro %}

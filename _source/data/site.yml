@@ -1,0 +1,85 @@
+# Carmo Meireles · writer website
+# Short texts, menus and links. Page texts live in _source/content/<lang>/.
+
+name: "Carmo Meireles"
+url: "https://carmo-meireles.github.io"   # change if the repository name changes
+book_signature: "Carmo"                   # the name printed on the book cover
+
+# Colours of the current season (same palette as A tartaruga e a garça).
+# Winter until 3 Feb · spring #EADEC1 / #AC8181 · summer #B8D2C0 / #888E7E · autumn #C48E69 / #826B58
+season:
+  name: inverno
+  kanji: "冬"
+  main: "#6B6F3F"
+  line: "#E8C7C5"
+
+links:
+  book: "https://cordeldeprata.pt/livraria/nem-todos-os-passaros-querem-voar/"
+  substack: "https://carmooo.substack.com/"
+  substack_embed: "https://carmooo.substack.com/embed"
+  instagram_tea: "https://www.instagram.com/tartarugaeagarca/"
+  instagram: "https://www.instagram.com/carmomeireles11/"
+  goodreads: ""        # add the author profile when it exists
+  email: ""            # add a writing email when it exists (empty = hidden)
+
+book:
+  title: "Nem Todos os Pássaros Querem Voar"
+  publisher: "Cordel d'Prata"
+  year: 2026
+  cover: "images/book.jpg"
+
+slugs:
+  pt: { home: "", writing: "escrita", tea: "cha", about: "sobre" }
+  en: { home: "", writing: "writing", tea: "tea", about: "about" }
+  ja: { home: "", writing: "writing", tea: "tea", about: "about" }
+
+text:
+  pt:
+    lang_name: "Português"
+    role: "escritora"
+    description: "Carmo Meireles, escritora. Histórias de natureza e de família, haiku e chá. Autora de «Nem Todos os Pássaros Querem Voar»."
+    nav: { home: "Início", writing: "Escrita", tea: "Chá", about: "Sobre" }
+    buy: "Comprar o livro"
+    read: "Ler no Substack"
+    contact: "Contacto"
+    subscribe_title: "Uma carta de duas em duas semanas"
+    subscribe_text: "Chá, livros e haiku, ao ritmo das estações. Gratuito."
+    published_as: "Publicado com a assinatura «Carmo»."
+    publications: "Publicações e prémios"
+    poem_original: "original"
+    footer: "Escrevo devagar, ao ritmo das estações."
+    skip: "Saltar para o conteúdo"
+    langs_label: "Línguas"
+  en:
+    lang_name: "English"
+    role: "writer"
+    description: "Carmo Meireles, writer. Stories of nature and family, haiku and tea. Author of the novel Nem Todos os Pássaros Querem Voar (Not All Birds Want to Fly)."
+    nav: { home: "Home", writing: "Writing", tea: "Tea", about: "About" }
+    buy: "Buy the book"
+    read: "Read on Substack"
+    contact: "Contact"
+    subscribe_title: "A letter every two weeks"
+    subscribe_text: "Tea, books and haiku, following the seasons. Free."
+    published_as: "Published under the name “Carmo”."
+    publications: "Publications and awards"
+    poem_original: "original"
+    footer: "I write slowly, following the seasons."
+    skip: "Skip to content"
+    langs_label: "Languages"
+  ja:
+    lang_name: "日本語"
+    role: "作家"
+    description: "カルモ・メイレレス（作家）。自然と家族の物語、俳句、お茶。小説『Nem Todos os Pássaros Querem Voar（すべての鳥が飛びたいわけではない）』の著者。"
+    nav: { home: "ホーム", writing: "作品", tea: "お茶", about: "プロフィール" }
+    buy: "本を購入する"
+    read: "Substackで読む"
+    contact: "お問い合わせ"
+    subscribe_title: "二週間に一度のお便り"
+    subscribe_text: "お茶と本と俳句を、季節のリズムで。無料です。"
+    published_as: "「Carmo」の名で出版。"
+    publications: "掲載・受賞歴"
+    poem_original: "原文"
+    footer: "季節のリズムで、ゆっくり書いています。"
+    skip: "本文へ移動"
+    langs_label: "言語"
+    review_note: "この日本語版は現在、ネイティブによる校正中です。"

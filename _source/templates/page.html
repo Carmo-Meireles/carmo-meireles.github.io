@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set full_title = (meta.title ~ " · " if page != "home" else "") ~ site.name ~ ", " ~ t.role %}
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ meta.description or t.description }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- for l, u in alternates.items() %}
+<link rel="alternate" hreflang="{{ l }}" href="{{ u }}">
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ alternates['en'] }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ full_title }}">
+<meta property="og:description" content="{{ meta.description or t.description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="{{ {'pt': 'pt_PT', 'en': 'en_GB', 'ja': 'ja_JP'}[lang] }}">
+{%- if img('images/share.jpg') %}
+<meta property="og:image" content="{{ site.url }}{{ img('images/share.jpg') }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+{%- if lang == 'ja' %}
+<meta name="robots" content="noindex">{# remove once a native speaker has reviewed the Japanese version #}
+{%- endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>:root { --season: {{ site.season.main }}; --season-line: {{ site.season.line }}; }</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23{{ site.season.main[1:] }}'/><text x='16' y='22' font-family='serif' font-size='16' fill='%23fbf6ec' text-anchor='middle'>亀</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#carmo",
+      "name": "{{ site.name }}",
+      "alternateName": "{{ site.book_signature }}",
+      "jobTitle": "{{ t.role }}",
+      "url": "{{ site.url }}",
+      "birthPlace": "Leça do Balio, Portugal",
+      "sameAs": [{% for k in ['substack', 'instagram', 'instagram_tea', 'goodreads'] if site.links[k] %}"{{ site.links[k] }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+    },
+    {
+      "@type": "Book",
+      "name": "{{ site.book.title }}",
+      "author": { "@id": "{{ site.url }}/#carmo" },
+      "inLanguage": "pt",
+      "publisher": { "@type": "Organization", "name": "{{ site.book.publisher }}" },
+      "datePublished": "{{ site.book.year }}",
+      "url": "{{ site.links.book }}"
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-{{ page }} lang-{{ lang }}">
+<a class="skip" href="#main">{{ t.skip }}</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="{{ url_for('home') }}"><span class="seal" aria-hidden="true">亀鷺</span><span>{{ site.name }}</span></a>
+    <nav class="menu" aria-label="Menu">
+      {%- for key, label, href in nav if key != 'home' %}
+      <a href="{{ href }}"{% if key == page %} aria-current="page"{% endif %}>{{ label }}</a>
+      {%- endfor %}
+      <a class="buy" href="{{ site.links.book }}" target="_blank" rel="noopener">{{ t.buy }}</a>
+    </nav>
+    <nav class="langs" aria-label="{{ t.langs_label }}">
+      {%- for l in langs %}
+      <a href="{{ alternates[l] | replace(site.url, '') }}" hreflang="{{ l }}" lang="{{ l }}"{% if l == lang %} aria-current="true"{% endif %}>{{ {'pt': 'PT', 'en': 'EN', 'ja': '日本語'}[l] }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>
+{%- if lang == 'ja' and t.review_note %}
+<p class="review-note">{{ t.review_note }}</p>
+{%- endif %}
+<main id="main" class="wrap">
+{{ body }}
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p class="foot-line"><span class="season-kanji" aria-hidden="true">{{ site.season.kanji }}</span> {{ t.footer }}</p>
+    <p class="foot-links">
+      <a href="{{ site.links.substack }}" target="_blank" rel="noopener">Substack</a>
+      <a href="{{ site.links.instagram_tea }}" target="_blank" rel="noopener">Instagram</a>
+      {%- if site.links.goodreads %}<a href="{{ site.links.goodreads }}" target="_blank" rel="noopener">Goodreads</a>{% endif %}
+      {%- if site.links.email %}<a href="mailto:{{ site.links.email }}">{{ site.links.email }}</a>{% endif %}
+    </p>
+    <p class="foot-small">© {{ year }} {{ site.name }}</p>
+  </div>
+</footer>
+</body>
+</html>
