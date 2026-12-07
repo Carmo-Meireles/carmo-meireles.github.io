@@ -11,19 +11,11 @@ description: "Carmo Meireles, Portuguese writer. Stories of nature and family, h
 
 <p class="hero-sub">I write stories of nature and family, haiku, and about tea.</p>
 
-<p class="actions"><a class="btn" href="{{ url_for('writing') }}">{{ t.read }}</a> <a class="text-link" href="{{ url_for('about') }}">{{ t.more_about }} →</a></p>
+<p class="actions"><a class="btn" href="{{ url_for('letters') }}">{{ t.read }}</a> <a class="text-link" href="{{ url_for('about') }}">{{ t.more_about }} →</a></p>
 </div>
 {% set ph = img('images/forest-portrait.jpg') %}{% if ph %}<figure class="hero-photo"><img src="{{ ph }}" alt="Carmo Meireles in a wood, looking up at the trees" width="900" height="1125"></figure>{% endif %}
 </section>
 
-{{ blocks.book("Two bird sisters are separated on the day they learn to fly. My first novel, written in Portuguese.") }}
+{{ blocks.shortcuts() }}
 
-<section class="feature" markdown="1">
-## Haiku
-
-The haiku from my tea tastings, in Portuguese with my English versions. [All haiku →]({{ url_for('writing') }}#haiku)
-
-{{ blocks.haiku_carousel() }}
-</section>
-
-{{ blocks.latest_posts(3) }}
+{{ blocks.subscribe() }}

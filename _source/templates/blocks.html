@@ -135,3 +135,68 @@ document.querySelectorAll('[data-carousel]').forEach(function (c) {
 </section>
 {%- endif %}
 {%- endmacro %}
+
+{% macro letters_filtered() -%}
+{# All letters with filters by Substack section. Without JavaScript every letter is shown. #}
+<div class="filters" role="group" aria-label="{{ t.nav.letters }}">
+  <button type="button" class="chip on" data-filter="all" aria-pressed="true">{{ t.all }}</button>
+  {%- for key, sec in sections.items() %}
+  <button type="button" class="chip" data-filter="{{ key }}" aria-pressed="false">{{ sec.name[lang] }}</button>
+  {%- endfor %}
+</div>
+<section class="letters">
+  <ul>
+    {%- for p in posts %}
+    <li data-kind="{{ p.kind }}">
+      <a href="{{ p.url }}">
+        {%- if p.image %}<img src="{{ p.image }}" alt=""{% if p.slug.startswith("prova-n") %} class="crop-left"{% elif p.kind == "nem-todos-os-passaros-querem-voar" %} class="crop-right"{% endif %} loading="lazy" width="320" height="320">{% endif %}
+        <span class="letter-date">{{ sections[p.kind].name[lang] }} · {{ p.date }}</span>
+        <span class="letter-title">{{ p.title }}</span>
+      </a>
+      {%- if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+<div class="filter-extra" data-show="cha" hidden>{{ instagram("tea") }}</div>
+<script>
+(function () {
+  var chips = document.querySelectorAll('.filters .chip');
+  function show(k) {
+    chips.forEach(function (c) { var on = c.dataset.filter === k; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('.letters li[data-kind]').forEach(function (li) { li.hidden = k !== 'all' && li.dataset.kind !== k; });
+    document.querySelectorAll('.filter-extra').forEach(function (x) { x.hidden = x.dataset.show !== k; });
+    if (history.replaceState) history.replaceState(null, '', k === 'all' ? location.pathname : '#' + k);
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.filter); }); });
+  var h = location.hash.slice(1); if (h && document.querySelector('.chip[data-filter="' + h + '"]')) show(h);
+})();
+</script>
+{%- endmacro %}
+
+{% macro shortcuts() -%}
+{# Home: three ways in: the book, the latest letter, the latest haiku. #}
+{%- set latest = posts[0] if posts else None %}
+{%- set hk = all_poems[-1] if all_poems else None %}
+<div class="shortcuts">
+  <a class="sc" href="{{ url_for('books') }}">
+    {%- set cover = img(site.book.cover) %}{% if cover %}<span class="sc-img sc-book"><img src="{{ cover }}" alt="" loading="lazy"></span>{% endif %}
+    <span class="sc-label">{{ t.the_book }}</span>
+    <span class="sc-title"><cite>{{ site.book.title }}</cite></span>
+  </a>
+  {%- if latest %}
+  <a class="sc" href="{{ latest.url }}">
+    {%- if latest.image %}<span class="sc-img"><img src="{{ latest.image }}" alt=""{% if latest.slug.startswith("prova-n") %} class="crop-left"{% endif %} loading="lazy"></span>{% endif %}
+    <span class="sc-label">{{ t.latest_letter }}</span>
+    <span class="sc-title">{{ latest.title }}</span>
+  </a>
+  {%- endif %}
+  {%- if hk %}
+  <a class="sc" href="{{ url_for('haiku') }}">
+    <span class="sc-img sc-haiku"><span lang="pt">{{ (hk[lang] or hk.pt) | replace('\n', '<br>') | safe }}</span></span>
+    <span class="sc-label">{{ t.latest_haiku }}</span>
+    <span class="sc-title">{{ hk.where }}</span>
+  </a>
+  {%- endif %}
+</div>
+{%- endmacro %}

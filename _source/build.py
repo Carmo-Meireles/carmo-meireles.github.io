@@ -23,7 +23,7 @@ from markupsafe import Markup
 SRC = Path(__file__).parent
 ROOT = SRC.parent
 LANGS = ["pt", "en"]  # Japanese will be added later by Carmo
-PAGES = ["home", "writing", "reading", "tea", "about"]
+PAGES = ["home", "books", "letters", "haiku", "about"]
 IMG_EXTS = [".jpg", ".jpeg", ".png", ".webp"]
 
 
@@ -289,10 +289,15 @@ def build():
     import shutil
     count_pubs = len(publications)
     posts = all_letters()
+    old = {"pt": ["livro", "escrita", "leitura", "cha"], "en": ["book", "writing", "reading", "tea"]}
     for lang in LANGS:  # old pages that no longer exist
-        shutil.rmtree(ROOT / lang / {"pt": "livro", "en": "book"}[lang], ignore_errors=True)
+        for d in old[lang]:
+            shutil.rmtree(ROOT / lang / d, ignore_errors=True)
     for lang in LANGS:  # letter pages are rebuilt from the feed every time
         shutil.rmtree(ROOT / lang / site["slugs"][lang]["letters"], ignore_errors=True)
+    # Old addresses send visitors to the new pages.
+    moved = {"pt": {"escrita": "cartas", "leitura": "cartas", "cha": "cartas", "livro": "livros"},
+             "en": {"writing": "letters", "reading": "letters", "tea": "letters", "book": "books"}}
     sitemap = []
     for lang in LANGS:
         t = site["text"][lang]
@@ -322,8 +327,8 @@ def build():
         # One page per Substack letter.
         for post in ctx_common["posts"]:
             alternates = {l: BASE + letter_url(l, post["slug"]) for l in LANGS}
-            section_page = {"cha": "tea", "livros": "reading"}
-            ctx = dict(ctx_common, page="letter", current=section_page.get(post["kind"], "writing"), post=post, alternates=alternates,
+            section_page = {"nem-todos-os-passaros-querem-voar": "books"}
+            ctx = dict(ctx_common, page="letter", current=section_page.get(post["kind"], "letters"), post=post, alternates=alternates,
                        canonical=alternates[lang], url_for=lambda p, l=lang: page_url(l, p),
                        meta={"title": post["title"], "description": post["summary"]})
             ctx["body"] = Markup(env.get_template("letter.html").render(**ctx))
@@ -332,6 +337,15 @@ def build():
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(html, encoding="utf-8")
             sitemap.append((alternates, "letter"))
+
+    for lang in LANGS:
+        for a, b in moved[lang].items():
+            d = ROOT / lang / a
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(
+                f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0; url=/{lang}/{b}/"><link rel="canonical" href="{BASE}/{lang}/{b}/">'
+                f'<a href="/{lang}/{b}/">/{lang}/{b}/</a>', encoding="utf-8")
 
     # Root: send each visitor to their language.
     (ROOT / "index.html").write_text(env.get_template("root.html").render(site=site, base=BASE), encoding="utf-8")
