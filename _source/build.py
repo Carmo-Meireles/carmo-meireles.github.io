@@ -229,6 +229,8 @@ def imported_letters():
     so the daily build can't always read the feed; Claude refreshes this file from Carmo's browser)."""
     import json
     f = SRC / "data" / "letters.json"
+    f_en = SRC / "data" / "letters_en.json"  # Claude's English translations, keyed by slug
+    en = json.loads(f_en.read_text(encoding="utf-8")) if f_en.exists() else {}
     out = []
     for l in (json.loads(f.read_text(encoding="utf-8")) if f.exists() else []):
         cover = l.get("cover", "")
@@ -239,7 +241,10 @@ def imported_letters():
             "title": l["title"], "slug": l["slug"], "link": l["link"], "date": l["date"],
             "summary": l.get("subtitle", ""), "image": cover,
             "kind": l.get("section") if l.get("section") in sections else section_for(l["slug"], l["title"], {}),
-            "content_pt": clean_letter(l["html"]), "content_en": "",
+            "content_pt": clean_letter(l["html"]),
+            "content_en": clean_letter(en.get(l["slug"], {}).get("html", "")),
+            "title_en": en.get(l["slug"], {}).get("title", ""),
+            "summary_en": en.get(l["slug"], {}).get("subtitle", ""),
         })
     return out
 
@@ -262,7 +267,11 @@ def posts_for(lang, posts):
     for p in posts:
         y, m, d = p["date"].split("-")
         date_txt = f"{int(d)} {MONTHS[lang][int(m) - 1]} {y}"
-        out.append(dict(p, date=date_txt, url=letter_url(lang, p.get("slug", ""))))
+        q = dict(p, date=date_txt, url=letter_url(lang, p.get("slug", "")))
+        if lang == "en":
+            q["title"] = p.get("title_en") or p["title"]
+            q["summary"] = p.get("summary_en") or p.get("summary", "")
+        out.append(q)
     return out
 
 

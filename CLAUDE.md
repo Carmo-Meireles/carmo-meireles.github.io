@@ -3,7 +3,7 @@
 Carmo Meireles' writer website (separate from her UX portfolio at mariameireles11.github.io). Claude builds and maintains it; Carmo decides and reviews. Talk to her in European Portuguese.
 
 ## Never
-- **Never publish an unpublished poem.** A poem on this public site (or anywhere in this public repo) counts as published and can no longer go to contests that require unpublished work. Only add poems to `_source/data/poems.yml` once they have appeared on Substack, Instagram, in a journal or in contest results. Her full archive, with each poem's status, lives privately in Notion.
+- **Never publish an unpublished poem.** Only the haiku from her tea tastings are public (Dec 2026); the Instagram ones were never posted. A poem on this public site (or anywhere in this public repo) counts as published and can no longer go to contests that require unpublished work. Only add poems to `_source/data/poems.yml` once they have appeared on Substack, Instagram, in a journal or in contest results. Her full archive, with each poem's status, lives privately in Notion.
 - Never add a personal email, phone or address. `links.email` stays empty until she gives a writing email.
 - Never mix in UX/product design work. Link to the portfolio only if she asks.
 
@@ -24,7 +24,7 @@ The GitHub Action (`.github/workflows/pages.yml`) builds and deploys on every pu
 
 Typical requests: "fiquei em 2.º no Irish" → add to `publications.yml`; "saiu a prova 04" → add the tasting to both `tea.md` and its haiku to `poems.yml`; "muda a estação" → `site.yml` → `season`. Images Carmo sends: portrait → `images/portrait.jpg`; tea haiga or drawings → `images/haiga/<poem id>.jpg`.
 
-**Letters:** every Substack letter becomes a site page in PT (`/pt/cartas/<slug>/`) and EN (`/en/letters/<slug>/`, the part after an "In English" heading, if there is one), grouped like the Substack sections (Escrita, Leitura, Chá, O livro; see `sections.yml`). Substack answers 403 to GitHub's servers, so the letters live in `_source/data/letters.json`, imported from Carmo's Substack through her built-in browser (`/api/v1/archive` + `/api/v1/posts/<slug>`, cleaned of sign-up boxes, images kept as Substack CDN links). When she says a new letter is out, refresh that file the same way. The build still tries the feed and adds anything newer. Instagram posts are shown only from `_source/data/instagram.yml` (image + link, added by hand).
+**Letters:** every Substack letter becomes a site page in PT (`/pt/cartas/<slug>/`) and EN (`/en/letters/<slug>/`, the part after an "In English" heading, if there is one), grouped like the Substack sections (Escrita, Leitura, Chá, O livro; see `sections.yml`). Substack answers 403 to GitHub's servers, so the letters live in `_source/data/letters.json`, imported from Carmo's Substack through her built-in browser (`/api/v1/archive` + `/api/v1/posts/<slug>`, cleaned of sign-up boxes, images kept as Substack CDN links). When she says a new letter is out, refresh that file the same way and add its English translation to `_source/data/letters_en.json` (title, subtitle, html; English pages say it was translated with AI help). The build still tries the feed and adds anything newer. Instagram posts are shown only from `_source/data/instagram.yml` (image + link, added by hand).
 
 The Substack feed can't be reached from Claude's workspace; local builds use the saved copy in `_source/data/substack.json` (created by the Action's build) or show no letters. Don't write that file by hand.
 

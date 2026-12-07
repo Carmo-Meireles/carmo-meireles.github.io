@@ -5,6 +5,9 @@
   <p class="kicker">{{ sections[post.kind].name[lang] }} · {{ post.date }}</p>
   <h1>{{ post.title }}</h1>
   {%- if post.summary %}<p class="lead">{{ post.summary }}</p>{% endif %}
+  {%- if lang == 'en' and post.content_en %}
+  <p class="note">{{ t.translated }} <a href="{{ alternates.pt | replace(site.url, '') }}" lang="pt">{{ t.read_pt }} →</a></p>
+  {%- endif %}
   {%- if lang == 'en' and not post.content_en %}
   <p class="note">{{ t.only_pt }} <a href="{{ alternates.pt | replace(site.url, '') }}" lang="pt">{{ t.read_pt }} →</a></p>
   {%- endif %}
