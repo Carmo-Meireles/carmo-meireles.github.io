@@ -34,6 +34,7 @@ def load(name):
 site = load("site.yml")
 publications = load("publications.yml").get("publications", [])
 poems = load("poems.yml").get("poems", [])
+insta = load("instagram.yml").get("posts", [])
 BASE = site["url"].rstrip("/")
 
 env = Environment(loader=FileSystemLoader(SRC / "templates"), autoescape=select_autoescape(["html"]))
@@ -87,11 +88,34 @@ MONTHS = {
 }
 
 
-def substack_posts(limit=6):
-    """Latest Substack letters, read from the RSS feed when the site is built.
+CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}encoded"
 
-    The GitHub Action rebuilds the site every day, so new letters appear on their own.
-    If the feed can't be reached (e.g. building offline), the last saved copy is used.
+
+def split_langs(html):
+    """Carmo's letters are in Portuguese with an "In English" section at the end.
+    Returns (portuguese_part, english_part); english_part is "" when there is none."""
+    for m in re.finditer(r"<(h[1-6]|p)\b[^>]*>(.*?)</\1>", html, flags=re.S):
+        label = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        if re.fullmatch(r"\W*in english\W*", label, flags=re.I):
+            return html[: m.start()], html[m.end():]
+    return html, ""
+
+
+def clean_letter(html):
+    """Drop Substack's own buttons and sign-up forms; keep text and images."""
+    html = re.sub(r"<form\b.*?</form>", "", html, flags=re.S)
+    html = re.sub(r'<p class="button-wrapper".*?</p>', "", html, flags=re.S)
+    html = re.sub(r'<div class="subscription-widget[^"]*".*?</div>\s*</div>', "", html, flags=re.S)
+    return html
+
+
+def substack_posts(limit=60):
+    """Carmo's Substack letters, read from the RSS feed when the site is built.
+
+    Each letter becomes a page on this site in Portuguese and in English (the part
+    after its "In English" heading). The GitHub Action rebuilds every day, so new
+    letters appear on their own. If the feed can't be reached (e.g. building offline),
+    the last saved copy is used.
     """
     import json
     import urllib.request
@@ -106,17 +130,22 @@ def substack_posts(limit=6):
         posts = []
         for item in root.iter("item"):
             when = parsedate_to_datetime(item.findtext("pubDate"))
-            text = re.sub(r"<[^>]+>", " ", unescape(item.findtext("description") or ""))
-            text = re.sub(r"\s+", " ", text).strip()
-            if len(text) > 170:
-                text = text[:170].rsplit(" ", 1)[0] + "…"
+            summary = re.sub(r"<[^>]+>", " ", unescape(item.findtext("description") or ""))
+            summary = re.sub(r"\s+", " ", summary).strip()
+            link = (item.findtext("link") or "").strip()
+            title = (item.findtext("title") or "").strip()
+            pt, en = split_langs(clean_letter(item.findtext(CONTENT_NS) or ""))
             enc = item.find("enclosure")
             posts.append({
-                "title": (item.findtext("title") or "").strip(),
-                "link": (item.findtext("link") or "").strip(),
+                "title": title,
+                "slug": link.rstrip("/").rsplit("/", 1)[-1],
+                "link": link,
                 "date": when.strftime("%Y-%m-%d"),
-                "summary": text,
+                "summary": summary,
                 "image": enc.get("url") if enc is not None else "",
+                "kind": "tea" if re.match(r"\W*prova", title, flags=re.I) else "writing",
+                "content_pt": pt,
+                "content_en": en,
             })
             if len(posts) >= limit:
                 break
@@ -127,12 +156,16 @@ def substack_posts(limit=6):
         return json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else []
 
 
+def letter_url(lang, slug):
+    return f"/{lang}/{site['slugs'][lang]['letters']}/{slug}/"
+
+
 def posts_for(lang, posts):
     out = []
     for p in posts:
         y, m, d = p["date"].split("-")
         date_txt = f"{int(d)} {MONTHS[lang][int(m) - 1]} {y}"
-        out.append(dict(p, date=date_txt))
+        out.append(dict(p, date=date_txt, url=letter_url(lang, p.get("slug", ""))))
     return out
 
 
@@ -144,15 +177,18 @@ def publications_by_year():
 
 
 def build():
+    import shutil
     count_pubs = len(publications)
-    posts = substack_posts()
+    posts = [p for p in substack_posts() if p.get("slug")]
+    for lang in LANGS:  # letter pages are rebuilt from the feed every time
+        shutil.rmtree(ROOT / lang / site["slugs"][lang]["letters"], ignore_errors=True)
     sitemap = []
     for lang in LANGS:
         t = site["text"][lang]
         ctx_common = dict(
             site=site, lang=lang, t=t, langs=LANGS,
             nav=[(p, t["nav"][p], page_url(lang, p)) for p in PAGES],
-            all_poems=poems, pubs=publications_by_year(), show_pub_page=count_pubs >= 3,
+            all_poems=poems, insta=insta, pubs=publications_by_year(), show_pub_page=count_pubs >= 3,
             posts=posts_for(lang, posts),
             year=date.today().year,
         )
@@ -171,6 +207,19 @@ def build():
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(html, encoding="utf-8")
             sitemap.append((alternates, page))
+
+        # One page per Substack letter.
+        for post in ctx_common["posts"]:
+            alternates = {l: BASE + letter_url(l, post["slug"]) for l in LANGS}
+            ctx = dict(ctx_common, page="letter", post=post, alternates=alternates,
+                       canonical=alternates[lang], url_for=lambda p, l=lang: page_url(l, p),
+                       meta={"title": post["title"], "description": post["summary"]})
+            ctx["body"] = Markup(env.get_template("letter.html").render(**ctx))
+            html = env.get_template("page.html").render(**ctx)
+            out = ROOT / letter_url(lang, post["slug"]).strip("/") / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(html, encoding="utf-8")
+            sitemap.append((alternates, "letter"))
 
     # Root: send each visitor to their language.
     (ROOT / "index.html").write_text(env.get_template("root.html").render(site=site, base=BASE), encoding="utf-8")
@@ -193,7 +242,7 @@ def build():
         encoding="utf-8",
     )
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-    print(f"Built {len(LANGS) * len(PAGES)} pages for {BASE}")
+    print(f"Built {len(LANGS) * (len(PAGES) + len(posts))} pages ({len(posts)} letters) for {BASE}")
 
 
 if __name__ == "__main__":

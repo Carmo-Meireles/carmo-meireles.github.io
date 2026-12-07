@@ -1,0 +1,7 @@
+# Instagram posts to show on the site (Instagram doesn't let a site read them on its own).
+# For each one: save the image in images/instagram/, then add:
+#   - image: images/instagram/<name>.jpg
+#     link: https://www.instagram.com/p/...   (the post)
+#     alt: { pt: "what the image shows", en: "..." }
+# Only posts already published on Instagram. Nothing unpublished.
+posts: []

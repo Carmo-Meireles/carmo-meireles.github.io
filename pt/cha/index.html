@@ -67,44 +67,59 @@
   </div>
 </header>
 <main id="main" class="wrap">
-<h1>Chá · A tartaruga e a garça</h1>
-<p class="lead">«A tartaruga e a garça» é o meu espaço pessoal no Substack, onde escrevo sobre chá, livros, criatividade e haiku.</p>
+<h1>Chá</h1>
+<p class="lead">De duas em duas semanas faço uma prova de chá e escrevo sobre ela: de onde vem o chá, as cinco etapas da prova, três palavras, uma nota de 0 a 10, um haiku e um livro para o acompanhar.</p>
 
-<p>O nome é o meu selo, <span class="seal inline" lang="ja">亀鷺</span>: a tartaruga que vai devagar e a garça que observa, quieta, à beira da água.</p>
+<figure class="haiga-figure"><img src="/images/haiga/puer.pt.jpg" alt="da terra com fungos / brota o carvalho despido — / pu'er, mais um gole" width="802" height="1402" loading="lazy"><figcaption>Prova n.º 04 · Pu'er · haiga desenhado por mim</figcaption></figure>
+
 <h2>Provas de chá</h2>
-<p>De duas em duas semanas, uma carta com uma prova de chá: de onde vem o chá, as cinco etapas da prova, três palavras, uma nota de 0 a 10, um haiku e um livro para o acompanhar.</p>
 <ul>
 <li><a href="https://carmooo.substack.com/p/prova-n-01-hysson-da-gorreana">Prova n.º 01 · Hysson, Gorreana (Açores)</a></li>
 <li>Prova n.º 02 · Pai Mu Tan</li>
 <li>Prova n.º 03 · Matcha, Kagoshima</li>
 <li>Prova n.º 04 · Pu'er</li>
 </ul>
-<div class="poems">
-  <figure class="poem">
-    <p class="haiku" lang="pt">o vento salgado<br>sopra-te na rocha morna —<br>doce Gorreana</p>
-    <figcaption>A tartaruga e a garça, Prova n.º 01, 2026</figcaption>
-  </figure>
-  <figure class="poem">
-    <p class="haiku" lang="pt">a lareira estala —<br>agarro na tua chávena<br>nos lábios, o mel</p>
-    <figcaption>A tartaruga e a garça, Prova n.º 02, 2026</figcaption>
-  </figure>
-  <figure class="poem">
-    <p class="haiku" lang="pt">um sol de novembro —<br>no chawan, o verde-musgo<br>move-se em espuma</p>
-    <figcaption>A tartaruga e a garça, Prova n.º 03, 2026</figcaption>
-  </figure>
-  <figure class="poem haiga">
-
-    <img src="/images/haiga/puer.pt.jpg" alt="da terra com fungos / brota o carvalho despido — / pu&#39;er, mais um gole" loading="lazy">
-    <figcaption>A tartaruga e a garça, Prova n.º 04, 2026</figcaption>
-  </figure>
+<h2>Os haiku das provas</h2>
+<div class="carousel" data-carousel>
+  <div class="carousel-track" tabindex="0" aria-label="Haiku">
+    <figure class="hk">
+      <p class="hk-text" lang="pt">o vento salgado<br>sopra-te na rocha morna —<br>doce Gorreana</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 01 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">a lareira estala —<br>agarro na tua chávena<br>nos lábios, o mel</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 02 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">um sol de novembro —<br>no chawan, o verde-musgo<br>move-se em espuma</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 03 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">da terra com fungos<br>brota o carvalho despido —<br>pu'er, mais um gole</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 04 · 2026</figcaption>
+    </figure>
+  </div>
+  <div class="carousel-nav">
+    <button type="button" data-dir="-1" aria-label="Anterior">←</button>
+    <button type="button" data-dir="1" aria-label="Seguinte">→</button>
+  </div>
 </div>
+<script>
+document.querySelectorAll('[data-carousel]').forEach(function (c) {
+  var track = c.querySelector('.carousel-track');
+  c.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: track.clientWidth * 0.8 * Number(b.dataset.dir), behavior: 'smooth' });
+    });
+  });
+});
+</script>
 
-<h2>Tea time reading</h2>
-<p>Aos sábados, no <a href="https://www.instagram.com/tartarugaeagarca/">Instagram</a>, partilho o <em>Tea time reading</em>: o que li e bebi durante a semana.</p>
 <aside class="subscribe">
   <div class="subscribe-text">
     <h2>Uma carta de duas em duas semanas</h2>
     <p>Chá, livros e haiku, ao ritmo das estações. Gratuito.</p>
+    <p class="actions"><a class="btn" href="https://carmooo.substack.com/subscribe" target="_blank" rel="noopener">Receber por email</a></p>
   </div>
   <iframe src="https://carmooo.substack.com/embed" title="Substack" width="480" height="150" loading="lazy"></iframe>
 </aside>

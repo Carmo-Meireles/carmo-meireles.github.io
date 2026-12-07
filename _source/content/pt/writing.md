@@ -5,10 +5,6 @@ description: "Os livros e a poesia de Carmo Meireles: o romance «Nem Todos os P
 
 # Escrita
 
-{% set ph = img('images/reading.jpg') %}{% if ph %}<figure class="photo"><img src="{{ ph }}" alt="Carmo Meireles a ler, sentada numa escadaria de madeira ao sol" width="1600" height="1066"></figure>{% endif %}
-
-## Romance
-
 {{ blocks.book("A história de duas irmãs-pássaro separadas no dia em que aprendem a voar. Uma história de natureza e de família, escrita em português.") }}
 
 <section class="feature" markdown="1" id="nascente">
@@ -17,10 +13,20 @@ description: "Os livros e a poesia de Carmo Meireles: o romance «Nem Todos os P
 O meu segundo romance. Volto à água, às mulheres e às histórias do Norte. Se és editora ou agente, [fala comigo]({{ url_for('about') }}#contacto).
 </section>
 
-<section class="feature" markdown="1" id="haiku">
-## Haiku e haiga
+<section class="feature" markdown="1" id="cartas">
+## {{ t.letters_title }}
 
-Desde outubro de 2026 escrevo um haiku por dia, ao ritmo das estações de Portugal. Junto alguns a fotografias minhas, à maneira do haiga: a imagem e o poema conversam, sem se explicarem um ao outro.
+{{ t.letters_intro }}
 
-{{ blocks.poems() }}
+{{ blocks.latest_posts(60, heading=False) }}
 </section>
+
+<section class="feature" markdown="1" id="haiku">
+## Haiku
+
+Escrevo um haiku por dia desde outubro de 2026, ao ritmo das estações de Portugal. Aqui ficam os que já publiquei.
+
+{{ blocks.haiku_carousel() }}
+</section>
+
+{{ blocks.subscribe() }}

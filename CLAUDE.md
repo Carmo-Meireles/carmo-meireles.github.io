@@ -24,6 +24,8 @@ The GitHub Action (`.github/workflows/pages.yml`) builds and deploys on every pu
 
 Typical requests: "fiquei em 2.º no Irish" → add to `publications.yml`; "saiu a prova 04" → add the tasting to both `tea.md` and its haiku to `poems.yml`; "muda a estação" → `site.yml` → `season`. Images Carmo sends: portrait → `images/portrait.jpg`; tea haiga or drawings → `images/haiga/<poem id>.jpg`.
 
+**Letters:** every Substack letter becomes a site page in PT (`/pt/cartas/<slug>/`) and EN (`/en/letters/<slug>/`, the part after its "In English" heading), built from the RSS feed. Letters whose title starts with "Prova" also appear on the Tea page. Instagram posts are shown only from `_source/data/instagram.yml` (image + link, added by hand).
+
 The Substack feed can't be reached from Claude's workspace; local builds use the saved copy in `_source/data/substack.json` (created by the Action's build) or show no letters. Don't write that file by hand.
 
 Later, when Carmo asks (not before): add a link from the UX portfolio's Writing page (mariameireles11/mariameireles11.github.io) to this site.

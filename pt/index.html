@@ -72,10 +72,7 @@
 <p class="kicker">Escritora · Leça do Balio</p>
 <h1>Olá, sou a&nbsp;Carmo.&nbsp;🌻</h1>
 <p class="hero-sub">Escrevo histórias de natureza e de família, haiku e sobre chá.</p>
-<p class="actions">
-  <a class="btn" href="https://carmooo.substack.com/" target="_blank" rel="noopener">Ler as cartas no Substack</a>
-  <a class="text-link" href="/pt/sobre/">Sobre mim →</a>
-</p>
+<p class="actions"><a class="btn" href="/pt/escrita/#cartas">Ler as cartas</a> <a class="text-link" href="/pt/sobre/">Sobre mim →</a></p>
 </div>
 <figure class="hero-photo"><img src="/images/forest-portrait.jpg" alt="Carmo Meireles numa mata, a olhar para as copas das árvores" width="900" height="1125"></figure>
 </section>
@@ -89,27 +86,59 @@
 </div>
 
 <section class="feature">
-<h2>Um haiku por dia</h2>
-<p>Desde outubro de 2026 escrevo um haiku por dia, ao ritmo das estações de Portugal. <a href="/pt/escrita/#haiku">Ler mais haiku →</a></p>
-<div class="poems">
-<figure class="poem haiga">
-
-    <img src="/images/haiga/puer.pt.jpg" alt="da terra com fungos / brota o carvalho despido — / pu&#39;er, mais um gole" loading="lazy">
-    <figcaption>A tartaruga e a garça, Prova n.º 04, 2026</figcaption>
-  </figure>
-</div>
-</section>
-<section class="feature">
-<h2>A tartaruga e a garça</h2>
-<p>O meu espaço no Substack, onde escrevo sobre chá, livros, criatividade e haiku. <a href="/pt/cha/">Saber mais →</a></p>
-</section>
-<aside class="subscribe">
-  <div class="subscribe-text">
-    <h2>Uma carta de duas em duas semanas</h2>
-    <p>Chá, livros e haiku, ao ritmo das estações. Gratuito.</p>
+<h2>Haiku</h2>
+<p>Escrevo um haiku por dia, ao ritmo das estações. <a href="/pt/escrita/#haiku">Todos os haiku →</a></p>
+<div class="carousel" data-carousel="data-carousel">
+<div aria-label="Haiku" class="carousel-track" tabindex="0">
+    <figure class="hk">
+      <p class="hk-text" lang="pt">o vento salgado<br>sopra-te na rocha morna —<br>doce Gorreana</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 01 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">a lareira estala —<br>agarro na tua chávena<br>nos lábios, o mel</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 02 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">um sol de novembro —<br>no chawan, o verde-musgo<br>move-se em espuma</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 03 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">da terra com fungos<br>brota o carvalho despido —<br>pu'er, mais um gole</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 04 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">as folhas abertas<br>caem no bule sem som —<br>sol de novembro</p>
+      <figcaption>Instagram @tartarugaeagarca · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">toalha bordada —<br>o copo de jeropiga<br>caído na broa</p>
+      <figcaption>Instagram @tartarugaeagarca · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">do nevoeiro<br>surge o cão, com uma folha<br>no focinho</p>
+      <figcaption>Instagram @tartarugaeagarca · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text" lang="pt">noite de queimada —<br>o vizinho aquece as mãos<br>estalam bolotas</p>
+      <figcaption>Instagram @tartarugaeagarca · 2026</figcaption>
+    </figure>
   </div>
-  <iframe src="https://carmooo.substack.com/embed" title="Substack" width="480" height="150" loading="lazy"></iframe>
-</aside>
+<div class="carousel-nav">
+    <button type="button" data-dir="-1" aria-label="Anterior">←</button>
+    <button type="button" data-dir="1" aria-label="Seguinte">→</button>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-carousel]').forEach(function (c) {
+  var track = c.querySelector('.carousel-track');
+  c.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: track.clientWidth * 0.8 * Number(b.dataset.dir), behavior: 'smooth' });
+    });
+  });
+});
+</script>
+</section>
 </main>
 <footer class="foot">
   <div class="wrap foot-inner">

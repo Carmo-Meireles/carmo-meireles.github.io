@@ -30,8 +30,8 @@ book:
   cover: "images/book.jpg"
 
 slugs:
-  pt: { home: "", writing: "escrita", tea: "cha", about: "sobre" }
-  en: { home: "", writing: "writing", tea: "tea", about: "about" }
+  pt: { home: "", writing: "escrita", tea: "cha", about: "sobre", letters: "cartas" }
+  en: { home: "", writing: "writing", tea: "tea", about: "about", letters: "letters" }
 
 text:
   pt:
@@ -40,14 +40,23 @@ text:
     description: "Carmo Meireles, escritora. Histórias de natureza e de família, haiku e chá. Autora de «Nem Todos os Pássaros Querem Voar»."
     nav: { home: "Início", writing: "Escrita", tea: "Chá", about: "Sobre" }
     buy: "Comprar o livro"
-    read: "Ler as cartas no Substack"
+    read: "Ler as cartas"
     more_about: "Sobre mim"
     contact: "Contacto"
     subscribe_title: "Uma carta de duas em duas semanas"
     subscribe_text: "Chá, livros e haiku, ao ritmo das estações. Gratuito."
     publications: "Publicações e prémios"
     latest: "Últimas cartas"
-    all_letters: "Todas as cartas no Substack →"
+    all_letters: "Todas as cartas →"
+    subscribe_button: "Receber por email"
+    letters_title: "Cartas"
+    letters_intro: "De duas em duas semanas escrevo uma carta sobre chá, livros e escrita. Também as podes receber por email."
+    comment: "Comentar no Substack"
+    kind: { tea: "Prova de chá", writing: "Carta" }
+    haiku_title: "Haiku"
+    prev: "Anterior"
+    next: "Seguinte"
+    insta_title: "No Instagram"
     poem_original: "original"
     footer: "Escrevo devagar, ao ritmo das estações."
     skip: "Saltar para o conteúdo"
@@ -58,15 +67,25 @@ text:
     description: "Carmo Meireles, writer. Stories of nature and family, haiku and tea. Author of the novel Nem Todos os Pássaros Querem Voar (Not All Birds Want to Fly)."
     nav: { home: "Home", writing: "Writing", tea: "Tea", about: "About" }
     buy: "Buy the book"
-    read: "Read my letters on Substack"
+    read: "Read the letters"
     more_about: "About me"
     contact: "Contact"
     subscribe_title: "A letter every two weeks"
     subscribe_text: "Tea, books and haiku, following the seasons. Free."
     publications: "Publications and awards"
     latest: "Latest letters"
-    all_letters: "All letters on Substack →"
-    letters_lang: "The letters are in Portuguese, with an In English section."
+    all_letters: "All letters →"
+    subscribe_button: "Get them by email"
+    letters_title: "Letters"
+    letters_intro: "Every two weeks I write a letter about tea, books and writing. You can also get them by email."
+    comment: "Comment on Substack"
+    only_pt: "This letter is only in Portuguese for now."
+    read_pt: "Read it in Portuguese"
+    kind: { tea: "Tea tasting", writing: "Letter" }
+    haiku_title: "Haiku"
+    prev: "Previous"
+    next: "Next"
+    insta_title: "On Instagram"
     poem_original: "original"
     footer: "I write slowly, following the seasons."
     skip: "Skip to content"

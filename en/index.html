@@ -72,10 +72,7 @@
 <p class="kicker">Writer · Leça do Balio, Portugal</p>
 <h1>Hi, I’m&nbsp;Carmo.&nbsp;🌻</h1>
 <p class="hero-sub">I write stories of nature and family, haiku, and about tea.</p>
-<p class="actions">
-  <a class="btn" href="https://carmooo.substack.com/" target="_blank" rel="noopener">Read my letters on Substack</a>
-  <a class="text-link" href="/en/about/">About me →</a>
-</p>
+<p class="actions"><a class="btn" href="/en/writing/#cartas">Read the letters</a> <a class="text-link" href="/en/about/">About me →</a></p>
 </div>
 <figure class="hero-photo"><img src="/images/forest-portrait.jpg" alt="Carmo Meireles in a wood, looking up at the trees" width="900" height="1125"></figure>
 </section>
@@ -89,28 +86,59 @@
 </div>
 
 <section class="feature">
-<h2>A haiku a day</h2>
-<p>Since October 2026 I have written a haiku a day, following the seasons of Portugal. <a href="/en/writing/#haiku">Read more haiku →</a></p>
-<div class="poems">
-<figure class="poem haiga">
-
-    <img src="/images/haiga/puer.en.jpg" alt="from fungal earth / the bare oak rises — / pu&#39;er, one more sip" loading="lazy">
-    <p class="haiku original" lang="pt"><span class="label">original</span> da terra com fungos / brota o carvalho despido — / pu&#39;er, mais um gole</p>
-    <figcaption>A tartaruga e a garça, Prova n.º 04, 2026</figcaption>
-  </figure>
-</div>
-</section>
-<section class="feature">
-<h2>The Turtle and the Heron</h2>
-<p><em>A e a garça</em> is my space on Substack, where I write about tea, books, creativity and haiku. <a href="/en/tea/">Find out more →</a></p>
-</section>
-<aside class="subscribe">
-  <div class="subscribe-text">
-    <h2>A letter every two weeks</h2>
-    <p>Tea, books and haiku, following the seasons. Free.</p>
+<h2>Haiku</h2>
+<p>I write a haiku a day, following the seasons. Written in Portuguese, with my English versions. <a href="/en/writing/#haiku">All haiku →</a></p>
+<div class="carousel" data-carousel="data-carousel">
+<div aria-label="Haiku" class="carousel-track" tabindex="0">
+    <figure class="hk">
+      <p class="hk-text">salt wind<br>blowing on you, warm rock —<br>sweet Gorreana</p><p class="hk-original" lang="pt">o vento salgado / sopra-te na rocha morna — / doce Gorreana</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 01 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">the fire crackles —<br>I reach for your cup<br>honey on my lips</p><p class="hk-original" lang="pt">a lareira estala — / agarro na tua chávena / nos lábios, o mel</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 02 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">November sun —<br>in the chawan, moss green<br>stirs into foam</p><p class="hk-original" lang="pt">um sol de novembro — / no chawan, o verde-musgo / move-se em espuma</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 03 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">from fungal earth<br>the bare oak rises —<br>pu'er, one more sip</p><p class="hk-original" lang="pt">da terra com fungos / brota o carvalho despido — / pu&#39;er, mais um gole</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 04 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">the opened leaves<br>fall into the teapot without a sound —<br>november sun</p><p class="hk-original" lang="pt">as folhas abertas / caem no bule sem som — / sol de novembro</p>
+      <figcaption>Instagram @tartarugaeagarca · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">embroidered tablecloth —<br>the glass of jeropiga<br>tipped onto the cornbread</p><p class="hk-original" lang="pt">toalha bordada — / o copo de jeropiga / caído na broa</p>
+      <figcaption>Instagram @tartarugaeagarca · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">out of the fog<br>the dog, with a leaf<br>on its nose</p><p class="hk-original" lang="pt">do nevoeiro / surge o cão, com uma folha / no focinho</p>
+      <figcaption>Instagram @tartarugaeagarca · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">bonfire night —<br>my neighbour warms his hands<br>acorns crackle</p><p class="hk-original" lang="pt">noite de queimada — / o vizinho aquece as mãos / estalam bolotas</p>
+      <figcaption>Instagram @tartarugaeagarca · 2026</figcaption>
+    </figure>
   </div>
-  <iframe src="https://carmooo.substack.com/embed" title="Substack" width="480" height="150" loading="lazy"></iframe>
-</aside>
+<div class="carousel-nav">
+    <button type="button" data-dir="-1" aria-label="Previous">←</button>
+    <button type="button" data-dir="1" aria-label="Next">→</button>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-carousel]').forEach(function (c) {
+  var track = c.querySelector('.carousel-track');
+  c.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: track.clientWidth * 0.8 * Number(b.dataset.dir), behavior: 'smooth' });
+    });
+  });
+});
+</script>
+</section>
 </main>
 <footer class="foot">
   <div class="wrap foot-inner">

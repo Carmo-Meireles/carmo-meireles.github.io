@@ -3,27 +3,25 @@ title: "Chá"
 description: "A tartaruga e a garça: provas de chá, livros e haiku de Carmo Meireles, no Substack e no Instagram."
 ---
 
-# Chá · A tartaruga e a garça
+# Chá
 
-<p class="lead">«A tartaruga e a garça» é o meu espaço pessoal no Substack, onde escrevo sobre chá, livros, criatividade e haiku.</p>
+<p class="lead">De duas em duas semanas faço uma prova de chá e escrevo sobre ela: de onde vem o chá, as cinco etapas da prova, três palavras, uma nota de 0 a 10, um haiku e um livro para o acompanhar.</p>
 
-O nome é o meu selo, <span class="seal inline" lang="ja">亀鷺</span>: a tartaruga que vai devagar e a garça que observa, quieta, à beira da água.
+{% set puer = img('images/haiga/puer.pt.jpg') %}{% if puer %}<figure class="haiga-figure"><img src="{{ puer }}" alt="da terra com fungos / brota o carvalho despido — / pu'er, mais um gole" width="802" height="1402" loading="lazy"><figcaption>Prova n.º 04 · Pu'er · haiga desenhado por mim</figcaption></figure>{% endif %}
 
 ## Provas de chá
 
-De duas em duas semanas, uma carta com uma prova de chá: de onde vem o chá, as cinco etapas da prova, três palavras, uma nota de 0 a 10, um haiku e um livro para o acompanhar.
-
+{% if posts | selectattr('kind', 'equalto', 'tea') | list %}{{ blocks.latest_posts(60, kind='tea', heading=False) }}{% else %}
 - [Prova n.º 01 · Hysson, Gorreana (Açores)](https://carmooo.substack.com/p/prova-n-01-hysson-da-gorreana)
 - Prova n.º 02 · Pai Mu Tan
 - Prova n.º 03 · Matcha, Kagoshima
 - Prova n.º 04 · Pu'er
+{% endif %}
 
-{{ blocks.poems(["gorreana", "pai-mu-tan", "matcha", "puer"]) }}
+## Os haiku das provas
 
-## Tea time reading
+{{ blocks.haiku_carousel(["gorreana", "pai-mu-tan", "matcha", "puer"]) }}
 
-Aos sábados, no [Instagram]({{ site.links.instagram_tea }}), partilho o *Tea time reading*: o que li e bebi durante a semana.
-
-{{ blocks.latest_posts(3) }}
+{{ blocks.instagram() }}
 
 {{ blocks.subscribe() }}

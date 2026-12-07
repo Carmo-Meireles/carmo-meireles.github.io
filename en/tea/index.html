@@ -67,48 +67,59 @@
   </div>
 </header>
 <main id="main" class="wrap">
-<h1>Tea · The Turtle and the Heron</h1>
-<p class="lead"><em>A tartaruga e a garça</em> (The Turtle and the Heron) is my personal space on Substack, where I write about tea, books, creativity and haiku.</p>
+<h1>Tea</h1>
+<p class="lead">Every two weeks I taste a tea and write about it: where it comes from, the five stages of tasting, three words, a score out of 10, a haiku and a book to go with it.</p>
 
-<p>The name is my seal, <span class="seal inline" lang="ja">亀鷺</span>: the turtle that goes slowly and the heron that watches, still, at the water's edge.</p>
+<figure class="haiga-figure"><img src="/images/haiga/puer.en.jpg" alt="from fungal earth / the bare oak rises — / pu'er, one more sip" width="802" height="1402" loading="lazy"><figcaption>Tasting No. 04 · Pu'er · haiga drawn by me</figcaption></figure>
+
 <h2>Tea tastings</h2>
-<p>Every two weeks, a letter with a tea tasting: where the tea comes from, the five stages of tasting, three words, a score out of 10, a haiku and a book to go with it. The letters are in Portuguese, with an <em>In English</em> section.</p>
 <ul>
 <li><a href="https://carmooo.substack.com/p/prova-n-01-hysson-da-gorreana">Tasting No. 01 · Hysson, Gorreana (Azores)</a></li>
 <li>Tasting No. 02 · Pai Mu Tan</li>
 <li>Tasting No. 03 · Matcha, Kagoshima</li>
 <li>Tasting No. 04 · Pu'er</li>
 </ul>
-<div class="poems">
-  <figure class="poem">
-    <p class="haiku">salt wind<br>blowing on you, warm rock —<br>sweet Gorreana</p>
-    <p class="haiku original" lang="pt"><span class="label">original</span> o vento salgado / sopra-te na rocha morna — / doce Gorreana</p>
-    <figcaption>A tartaruga e a garça, Prova n.º 01, 2026</figcaption>
-  </figure>
-  <figure class="poem">
-    <p class="haiku">the fire crackles —<br>I reach for your cup<br>honey on my lips</p>
-    <p class="haiku original" lang="pt"><span class="label">original</span> a lareira estala — / agarro na tua chávena / nos lábios, o mel</p>
-    <figcaption>A tartaruga e a garça, Prova n.º 02, 2026</figcaption>
-  </figure>
-  <figure class="poem">
-    <p class="haiku">November sun —<br>in the chawan, moss green<br>stirs into foam</p>
-    <p class="haiku original" lang="pt"><span class="label">original</span> um sol de novembro — / no chawan, o verde-musgo / move-se em espuma</p>
-    <figcaption>A tartaruga e a garça, Prova n.º 03, 2026</figcaption>
-  </figure>
-  <figure class="poem haiga">
-
-    <img src="/images/haiga/puer.en.jpg" alt="from fungal earth / the bare oak rises — / pu&#39;er, one more sip" loading="lazy">
-    <p class="haiku original" lang="pt"><span class="label">original</span> da terra com fungos / brota o carvalho despido — / pu&#39;er, mais um gole</p>
-    <figcaption>A tartaruga e a garça, Prova n.º 04, 2026</figcaption>
-  </figure>
+<h2>The tasting haiku</h2>
+<div class="carousel" data-carousel>
+  <div class="carousel-track" tabindex="0" aria-label="Haiku">
+    <figure class="hk">
+      <p class="hk-text">salt wind<br>blowing on you, warm rock —<br>sweet Gorreana</p><p class="hk-original" lang="pt">o vento salgado / sopra-te na rocha morna — / doce Gorreana</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 01 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">the fire crackles —<br>I reach for your cup<br>honey on my lips</p><p class="hk-original" lang="pt">a lareira estala — / agarro na tua chávena / nos lábios, o mel</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 02 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">November sun —<br>in the chawan, moss green<br>stirs into foam</p><p class="hk-original" lang="pt">um sol de novembro — / no chawan, o verde-musgo / move-se em espuma</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 03 · 2026</figcaption>
+    </figure>
+    <figure class="hk">
+      <p class="hk-text">from fungal earth<br>the bare oak rises —<br>pu'er, one more sip</p><p class="hk-original" lang="pt">da terra com fungos / brota o carvalho despido — / pu&#39;er, mais um gole</p>
+      <figcaption>A tartaruga e a garça, Prova n.º 04 · 2026</figcaption>
+    </figure>
+  </div>
+  <div class="carousel-nav">
+    <button type="button" data-dir="-1" aria-label="Previous">←</button>
+    <button type="button" data-dir="1" aria-label="Next">→</button>
+  </div>
 </div>
+<script>
+document.querySelectorAll('[data-carousel]').forEach(function (c) {
+  var track = c.querySelector('.carousel-track');
+  c.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: track.clientWidth * 0.8 * Number(b.dataset.dir), behavior: 'smooth' });
+    });
+  });
+});
+</script>
 
-<h2>Tea time reading</h2>
-<p>On Saturdays, on <a href="https://www.instagram.com/tartarugaeagarca/">Instagram</a>, I share <em>Tea time reading</em>: what I read and drank during the week.</p>
 <aside class="subscribe">
   <div class="subscribe-text">
     <h2>A letter every two weeks</h2>
     <p>Tea, books and haiku, following the seasons. Free.</p>
+    <p class="actions"><a class="btn" href="https://carmooo.substack.com/subscribe" target="_blank" rel="noopener">Get them by email</a></p>
   </div>
   <iframe src="https://carmooo.substack.com/embed" title="Substack" width="480" height="150" loading="lazy"></iframe>
 </aside>

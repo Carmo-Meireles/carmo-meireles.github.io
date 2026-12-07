@@ -62,29 +62,75 @@
   <div class="subscribe-text">
     <h2>{{ t.subscribe_title }}</h2>
     <p>{{ t.subscribe_text }}</p>
+    <p class="actions"><a class="btn" href="{{ site.links.substack }}subscribe" target="_blank" rel="noopener">{{ t.subscribe_button }}</a></p>
   </div>
   <iframe src="{{ site.links.substack_embed }}" title="Substack" width="480" height="150" loading="lazy"></iframe>
 </aside>
 {%- endmacro %}
 
-{% macro latest_posts(n=3) -%}
-{%- if posts %}
+{% macro latest_posts(n=3, kind=None, heading=True) -%}
+{%- set items = posts | selectattr('kind', 'equalto', kind) | list if kind else posts %}
+{%- if items %}
 <section class="letters">
-  <h2>{{ t.latest }}</h2>
-  {%- if t.letters_lang %}<p class="letters-lang">{{ t.letters_lang }}</p>{% endif %}
+  {%- if heading %}<h2>{{ t.latest }}</h2>{% endif %}
   <ul>
-    {%- for p in posts[:n] %}
+    {%- for p in items[:n] %}
     <li>
-      <a href="{{ p.link }}" target="_blank" rel="noopener">
-        {%- if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="320" height="180">{% endif %}
+      <a href="{{ p.url }}">
+        {%- if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="320" height="200">{% endif %}
+        <span class="letter-date">{{ t.kind[p.kind] }} · {{ p.date }}</span>
         <span class="letter-title">{{ p.title }}</span>
       </a>
-      <span class="letter-date">{{ p.date }}</span>
       {%- if p.summary %}<p>{{ p.summary }}</p>{% endif %}
     </li>
     {%- endfor %}
   </ul>
-  <p><a href="{{ site.links.substack }}" target="_blank" rel="noopener">{{ t.all_letters }}</a></p>
+  {%- if heading and items | length > n %}<p><a href="{{ url_for('writing') }}#cartas">{{ t.all_letters }}</a></p>{% endif %}
+</section>
+{%- endif %}
+{%- endmacro %}
+
+{% macro haiku_carousel(ids=None) -%}
+{# Haiku as text only, one card each, scrolled sideways. Works without JavaScript (swipe or scroll). #}
+<div class="carousel" data-carousel>
+  <div class="carousel-track" tabindex="0" aria-label="{{ t.haiku_title }}">
+    {%- for p in all_poems if not ids or p.id in ids %}
+    {%- set text = p[lang] if p[lang] else p.en %}
+    <figure class="hk">
+      <p class="hk-text"{% if lang == 'pt' %} lang="pt"{% endif %}>{{ text | replace('\n', '<br>') | safe }}</p>
+      {%- if lang != 'pt' %}<p class="hk-original" lang="pt">{{ p.pt | replace('\n', ' / ') }}</p>{% endif %}
+      <figcaption>{{ p.where }} · {{ p.date[:4] }}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  <div class="carousel-nav">
+    <button type="button" data-dir="-1" aria-label="{{ t.prev }}">←</button>
+    <button type="button" data-dir="1" aria-label="{{ t.next }}">→</button>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-carousel]').forEach(function (c) {
+  var track = c.querySelector('.carousel-track');
+  c.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: track.clientWidth * 0.8 * Number(b.dataset.dir), behavior: 'smooth' });
+    });
+  });
+});
+</script>
+{%- endmacro %}
+
+{% macro instagram() -%}
+{# Posts Carmo chooses to show, listed in data/instagram.yml (image + link). #}
+{%- if insta %}
+<section class="insta">
+  <h2>{{ t.insta_title }}</h2>
+  <ul>
+    {%- for i in insta %}{% set im = img(i.image) %}{% if im %}
+    <li><a href="{{ i.link or site.links.instagram }}" target="_blank" rel="noopener"><img src="{{ im }}" alt="{{ i.alt[lang] if i.alt else '' }}" loading="lazy"></a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  <p><a href="{{ site.links.instagram }}" target="_blank" rel="noopener">@carmomeireles11 →</a></p>
 </section>
 {%- endif %}
 {%- endmacro %}

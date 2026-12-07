@@ -1,0 +1,14 @@
+{# One Substack letter as a page of this site. The English page shows the "In English" part of the letter. #}
+{% import 'blocks.html' as blocks with context %}
+{%- set body = post.content_en if lang == 'en' and post.content_en else post.content_pt %}
+<article class="letter">
+  <p class="kicker">{{ t.kind[post.kind] }} · {{ post.date }}</p>
+  <h1>{{ post.title }}</h1>
+  {%- if post.summary %}<p class="lead">{{ post.summary }}</p>{% endif %}
+  {%- if lang == 'en' and not post.content_en %}
+  <p class="note">{{ t.only_pt }} <a href="{{ alternates.pt | replace(site.url, '') }}" lang="pt">{{ t.read_pt }} →</a></p>
+  {%- endif %}
+  <div class="letter-body"{% if lang == 'en' and not post.content_en %} lang="pt"{% endif %}>{{ body | safe }}</div>
+  <p class="letter-foot"><a href="{{ post.link }}" target="_blank" rel="noopener">{{ t.comment }} →</a> · <a href="{{ url_for('writing') }}#cartas">{{ t.all_letters }}</a></p>
+</article>
+{{ blocks.subscribe() }}

@@ -15,7 +15,7 @@
   --accent-soft: #ecd3c4;
   --serif: "EB Garamond", "Shippori Mincho", Georgia, serif;
   --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --page: 68rem;      /* overall width on computer */
+  --page: 50rem;      /* overall width on computer */
   --read: 42rem;      /* comfortable line length for text */
 }
 
@@ -56,7 +56,6 @@ main { padding-top: 2.5rem; padding-bottom: 3.5rem; }
 h1, h2, h3 { font-family: var(--mincho); font-weight: 600; line-height: 1.3; }
 h1 { font-size: 2.1rem; margin: 0 0 1.5rem; }
 h2 { font-size: 1.45rem; margin: 3rem 0 1rem; }
-h2::before { content: ""; display: block; width: 2.5rem; border-top: 2px solid var(--accent); margin-bottom: 0.9rem; }
 h3 { font-size: 1.1rem; }
 .lead { font-size: 1.3rem; }
 .kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; color: var(--accent-ink); margin: 0 0 0.75rem; }
@@ -123,7 +122,7 @@ h3 { font-size: 1.1rem; }
 .letters-lang { font-size: 0.95rem; color: var(--ink-soft); margin-top: -0.5rem; }
 
 /* Subscribe: text and form side by side */
-.subscribe { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin: 3.5rem 0 1rem; padding: 2rem; background: var(--paper-2); border-radius: 6px; }
+.subscribe { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; margin: 3.5rem 0 1rem; padding: 2rem; background: var(--paper-2); border-radius: 6px; }
 .subscribe h2 { margin-top: 0; }
 .subscribe p { margin: 0; color: var(--ink-soft); }
 .subscribe iframe { width: 100%; height: 150px; border: 0; background: transparent; }
@@ -163,4 +162,56 @@ h3 { font-size: 1.1rem; }
 a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 /* Home: single column; the haiga is shown whole and small */
-.page-home .poems { grid-template-columns: minmax(0, 20rem); }
+
+/* ---- One reading column, no empty half-page ---- */
+main > p, main > ul, main > ol, main > h1, main > h2, main > h3, main > .lead, .feature > p, .feature > h2 { max-width: none; }
+.hero-arch { grid-template-columns: minmax(0, 16rem) 1fr; gap: 2.5rem; }
+.book { max-width: none; background: transparent; padding: 0; border-top: 1px solid var(--accent-soft); border-bottom: 1px solid var(--accent-soft); padding: 2rem 0; }
+h2 { font-size: 1.6rem; font-weight: 500; }
+
+/* Haiku carousel: text only */
+.carousel { position: relative; margin: 1.25rem 0 0; }
+.carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2rem) / 2.4); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.75rem; scrollbar-width: thin; }
+.hk { scroll-snap-align: start; margin: 0; padding: 1.5rem 1.4rem 1.1rem; background: var(--card); border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; min-height: 12rem; }
+.hk-text { font-family: var(--mincho); font-size: 1.12rem; line-height: 1.8; margin: 0 0 1rem; }
+.hk-original { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.5; margin: 0 0 0.6rem; }
+.hk figcaption { font-size: 0.8rem; color: var(--ink-soft); }
+.carousel-nav { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.5rem; }
+.carousel-nav button { font: inherit; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1.5px solid var(--season); background: transparent; color: var(--season); cursor: pointer; }
+.carousel-nav button:hover { background: var(--season); color: var(--paper); }
+
+/* Letters as cards that open on this site */
+.letters ul { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.letters li img { aspect-ratio: 3 / 2; }
+.letters li a { display: flex; flex-direction: column; gap: 0.25rem; }
+.letters li img { margin-bottom: 0.4rem; }
+
+/* A letter page */
+.letter { max-width: 40rem; margin: 0 auto; }
+.letter h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 500; margin-bottom: 0.6rem; }
+.letter .lead { color: var(--ink-soft); margin-top: 0; }
+.letter-body img { border-radius: 4px; margin: 1.5rem auto; }
+.letter-body figure { margin: 1.5rem 0; }
+.letter-body figcaption { font-size: 0.85rem; color: var(--ink-soft); text-align: center; }
+.letter-foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--accent-soft); font-size: 1rem; }
+.note { background: var(--paper-2); padding: 0.8rem 1rem; border-radius: 4px; font-size: 1rem; }
+.page-letter .subscribe { max-width: 40rem; margin-left: auto; margin-right: auto; }
+
+/* Tea page haiga: whole, never cropped */
+.haiga-figure { margin: 2rem auto; max-width: 20rem; }
+.haiga-figure img { width: 100%; border-radius: 6px; box-shadow: 0 6px 18px rgba(47, 42, 34, 0.12); }
+.haiga-figure figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.5rem; text-align: center; }
+
+/* Instagram: chosen posts, whole images */
+.insta ul { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.75rem; align-items: start; }
+.insta img { width: 100%; border-radius: 4px; }
+
+@media (max-width: 40rem) {
+  .hero-arch { grid-template-columns: 1fr; }
+  .hero-arch .hero-photo { max-width: 14rem; }
+  .carousel-track { grid-auto-columns: 80%; }
+}
+
+.subscribe .actions { margin-top: 1rem; }
+.subscribe iframe { display: none; }
+.letter-body img { max-height: 75vh; width: auto; }
