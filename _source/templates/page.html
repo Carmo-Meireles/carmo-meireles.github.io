@@ -57,7 +57,7 @@
 <a class="skip" href="#main">{{ t.skip }}</a>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="{{ url_for('home') }}"><span class="seal" aria-hidden="true">亀鷺</span><span>{{ site.name }}</span></a>
+    <a class="brand" href="{{ url_for('home') }}" aria-label="{{ site.name }}"><span class="seal" aria-hidden="true">亀鷺</span><span>{{ site.name }}</span></a>
     <nav class="menu" aria-label="Menu">
       {%- for key, label, href in nav if key != 'home' %}
       <a href="{{ href }}"{% if key == (current or page) %} aria-current="page"{% endif %}>{{ label }}</a>

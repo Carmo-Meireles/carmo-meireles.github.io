@@ -7,7 +7,7 @@ description: "Carmo Meireles, escritora. Histórias de natureza e de família, h
 <div class="hero-text" markdown="1">
 <p class="kicker">Escritora · Leça do Balio</p>
 
-# Olá, sou a&nbsp;Carmo.
+# Olá, sou a&nbsp;Carmo.&nbsp;🌻
 
 <p class="hero-sub">Escrevo histórias de natureza e de família, haiku e sobre chá.</p>
 
@@ -16,6 +16,14 @@ description: "Carmo Meireles, escritora. Histórias de natureza e de família, h
 {% set ph = img('images/forest-portrait.jpg') %}{% if ph %}<figure class="hero-photo pol"><img src="{{ ph }}" alt="Carmo Meireles numa mata, a olhar para as copas das árvores" width="900" height="1125"></figure>{% endif %}
 </section>
 
-{{ blocks.shortcuts() }}
+{{ blocks.book("A história de duas irmãs-pássaro separadas no dia em que aprendem a voar. O meu primeiro romance.") }}
 
-{{ blocks.subscribe() }}
+<section class="feature" markdown="1">
+## Haiku
+
+Os haiku das minhas provas de chá. [Todos os haiku →]({{ url_for('haiku') }})
+
+{{ blocks.haiku_carousel() }}
+</section>
+
+{{ blocks.latest_posts(3) }}

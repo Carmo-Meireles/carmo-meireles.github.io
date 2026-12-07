@@ -264,3 +264,15 @@ main.wrap { padding-top: 4rem; padding-bottom: 4rem; }
 .pol img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
 .page-home .shortcuts { margin-top: 3rem; }
 @media (max-width: 48rem) { .hero-green { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; padding-bottom: 3rem; } .hero-green .pol { max-width: 11rem; } }
+
+/* Phone: menu on one line */
+@media (max-width: 40rem) {
+  .top-inner { flex-wrap: nowrap; gap: 0.9rem; padding-top: 0.8rem; padding-bottom: 0.8rem; }
+  .brand { gap: 0; }
+  .brand > span:not(.seal) { display: none; }
+  .menu { flex-wrap: nowrap; gap: 0.85rem; font-size: 0.98rem; }
+  .langs { gap: 0.45rem; font-size: 0.85rem; flex-wrap: nowrap; }
+  .seal { white-space: nowrap; }
+  .top-inner > * { flex-shrink: 0; }
+  .menu { flex-shrink: 1; min-width: 0; }
+}
