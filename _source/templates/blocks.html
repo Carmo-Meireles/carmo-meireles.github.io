@@ -18,9 +18,19 @@
     <h2 class="book-title"><cite>{{ site.book.title }}</cite></h2>
     <p class="book-meta">{{ site.book.publisher }}, {{ site.book.year }}</p>
     {%- if blurb %}<p>{{ blurb }}</p>{% endif %}
-    <p class="buy-row"><a class="btn" href="{{ site.links.book_bertrand }}" target="_blank" rel="noopener">{{ t.buy_main }}</a>
-      <span class="buy-alt">{{ t.buy_or }} <a href="{{ site.links.book_wook }}" target="_blank" rel="noopener">Wook</a> · {{ t.buy_and }} <a href="{{ site.links.book }}" target="_blank" rel="noopener">Cordel d'Prata</a></span></p>
-    <p class="review-row">{{ t.review_q }} {{ t.review }} <a href="{{ site.links.book_goodreads }}" target="_blank" rel="noopener">Goodreads</a> {{ t.or_word }} <a href="{{ site.links.book_storygraph }}" target="_blank" rel="noopener">StoryGraph</a> →</p>
+    <div class="buy-row">
+      <a class="btn" href="{{ site.links.book_bertrand }}" target="_blank" rel="noopener">{{ t.buy_main }}</a>
+      <details class="more-shops">
+        <summary class="btn ghost">{{ t.other_shops }}</summary>
+        <ul>
+          <li><a href="{{ site.links.book_wook }}" target="_blank" rel="noopener">Wook</a></li>
+          <li><a href="{{ site.links.book }}" target="_blank" rel="noopener">Cordel d'Prata</a></li>
+        </ul>
+      </details>
+    </div>
+    <p class="review-row"><span>{{ t.review_q }}</span>
+      <a class="btn link" href="{{ site.links.book_goodreads }}" target="_blank" rel="noopener">{{ t.review_on }} Goodreads →</a>
+      <a class="btn link" href="{{ site.links.book_storygraph }}" target="_blank" rel="noopener">StoryGraph →</a></p>
   </div>
 </div>
 {%- endmacro %}
