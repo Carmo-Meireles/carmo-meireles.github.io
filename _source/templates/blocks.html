@@ -28,9 +28,8 @@
         </ul>
       </details>
     </div>
-    <p class="review-row"><span>{{ t.review_q }}</span>
-      <a class="btn link" href="{{ site.links.book_goodreads }}" target="_blank" rel="noopener">{{ t.review_on }} Goodreads →</a>
-      <a class="btn link" href="{{ site.links.book_storygraph }}" target="_blank" rel="noopener">StoryGraph →</a></p>
+    <p class="review-row"><span>{{ t.review_q }} {{ t.review_short }}</span>
+      <a class="btn link" href="{{ site.links.book_goodreads }}" target="_blank" rel="noopener">Goodreads</a><span aria-hidden="true">·</span><a class="btn link" href="{{ site.links.book_storygraph }}" target="_blank" rel="noopener">StoryGraph</a></p>
   </div>
 </div>
 {%- endmacro %}

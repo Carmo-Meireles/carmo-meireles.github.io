@@ -297,3 +297,9 @@ main.wrap { padding-top: 4rem; padding-bottom: 4rem; }
 .more-shops li a:hover { background: var(--paper-2); color: var(--accent-ink); }
 .review-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1rem; margin-top: 0.4rem; }
 .review-row .btn.link { font-size: 0.98rem; }
+
+.review-row span[aria-hidden] { color: var(--ink-soft); }
+.review-row { gap: 0.2rem 0.6rem; }
+/* Outline button on the green band */
+.hero-green .btn.ghost { background: transparent; color: #f6efe4; box-shadow: inset 0 0 0 1.5px #f6efe4; }
+.hero-green .btn.ghost:hover { background: #f6efe4; color: var(--season); }

@@ -85,5 +85,13 @@
     <p class="foot-small">© {{ year }} {{ site.name }}</p>
   </div>
 </footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details[open].more-shops').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') document.querySelectorAll('details[open].more-shops').forEach(function (d) { d.removeAttribute('open'); });
+});
+</script>
 </body>
 </html>

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;600&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=6ebc4272">
+<link rel="stylesheet" href="/assets/css/site.css?v=9d59bc42">
 <style>:root { --season: #6B6F3F; --season-line: #E8C7C5; }</style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%236B6F3F'/><text x='16' y='22' font-family='serif' font-size='16' fill='%23fbf6ec' text-anchor='middle'>亀</text></svg>">
 <script type="application/ld+json">
@@ -85,9 +85,8 @@
         </ul>
       </details>
     </div>
-    <p class="review-row"><span>Read it?</span>
-      <a class="btn link" href="https://www.goodreads.com/book/show/252864835-nem-todos-os-p-ssaros-querem-voar" target="_blank" rel="noopener">Leave a review on Goodreads →</a>
-      <a class="btn link" href="https://app.thestorygraph.com/books/2fca3faa-cc4b-496c-a400-0a5a441b6f79" target="_blank" rel="noopener">StoryGraph →</a></p>
+    <p class="review-row"><span>Read it? Leave a review:</span>
+      <a class="btn link" href="https://www.goodreads.com/book/show/252864835-nem-todos-os-p-ssaros-querem-voar" target="_blank" rel="noopener">Goodreads</a><span aria-hidden="true">·</span><a class="btn link" href="https://app.thestorygraph.com/books/2fca3faa-cc4b-496c-a400-0a5a441b6f79" target="_blank" rel="noopener">StoryGraph</a></p>
   </div>
 </div>
 
@@ -142,5 +141,13 @@
     <p class="foot-small">© 2026 Carmo Meireles</p>
   </div>
 </footer>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details[open].more-shops').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') document.querySelectorAll('details[open].more-shops').forEach(function (d) { d.removeAttribute('open'); });
+});
+</script>
 </body>
 </html>
