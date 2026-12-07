@@ -276,3 +276,9 @@ main.wrap { padding-top: 4rem; padding-bottom: 4rem; }
   .top-inner > * { flex-shrink: 0; }
   .menu { flex-shrink: 1; min-width: 0; }
 }
+
+/* Book: buy and review links */
+.buy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 1.2rem 0 0.6rem; }
+.buy-alt { font-size: 1rem; color: var(--ink-soft); }
+.review-row { font-size: 0.98rem; color: var(--ink-soft); margin: 0; }
+.playlist iframe { border: 0; border-radius: 12px; margin-top: 0.5rem; }

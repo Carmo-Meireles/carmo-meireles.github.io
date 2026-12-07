@@ -18,7 +18,9 @@
     <h2 class="book-title"><cite>{{ site.book.title }}</cite></h2>
     <p class="book-meta">{{ site.book.publisher }}, {{ site.book.year }}</p>
     {%- if blurb %}<p>{{ blurb }}</p>{% endif %}
-    <p><a class="btn" href="{{ site.links.book }}" target="_blank" rel="noopener">{{ t.buy }}</a></p>
+    <p class="buy-row"><a class="btn" href="{{ site.links.book_bertrand }}" target="_blank" rel="noopener">{{ t.buy_main }}</a>
+      <span class="buy-alt">{{ t.buy_or }} <a href="{{ site.links.book_wook }}" target="_blank" rel="noopener">Wook</a> · {{ t.buy_and }} <a href="{{ site.links.book }}" target="_blank" rel="noopener">Cordel d'Prata</a></span></p>
+    <p class="review-row">{{ t.review_q }} {{ t.review }} <a href="{{ site.links.book_goodreads }}" target="_blank" rel="noopener">Goodreads</a> {{ t.or_word }} <a href="{{ site.links.book_storygraph }}" target="_blank" rel="noopener">StoryGraph</a> →</p>
   </div>
 </div>
 {%- endmacro %}
@@ -199,4 +201,14 @@ document.querySelectorAll('[data-carousel]').forEach(function (c) {
   </a>
   {%- endif %}
 </div>
+{%- endmacro %}
+
+{% macro playlist() -%}
+{%- if site.links.book_playlist %}
+<section class="playlist">
+  <h2>{{ t.playlist_title }}</h2>
+  <p>{{ t.playlist_text }}</p>
+  <iframe src="{{ site.links.book_playlist | replace('/playlist/', '/embed/playlist/') }}?utm_source=generator" title="{{ t.playlist_title }} (Spotify)" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</section>
+{%- endif %}
 {%- endmacro %}

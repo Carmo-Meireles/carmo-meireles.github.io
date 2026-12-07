@@ -9,6 +9,8 @@ description: "Books by Carmo Meireles: the novel Nem Todos os Pássaros Querem V
 
 {{ blocks.book("Two bird sisters are separated on the day they learn to fly. A story of nature and family, about loneliness and abandonment. Written in Portuguese.") }}
 
+{{ blocks.playlist() }}
+
 ## About the book
 
 {{ blocks.latest_posts(60, kind='nem-todos-os-passaros-querem-voar', heading=False) }}

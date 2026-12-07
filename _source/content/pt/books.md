@@ -9,6 +9,8 @@ description: "Os livros de Carmo Meireles: o romance «Nem Todos os Pássaros Qu
 
 {{ blocks.book("A história de duas irmãs-pássaro separadas no dia em que aprendem a voar. Uma história de natureza e de família, sobre solidão e abandono.") }}
 
+{{ blocks.playlist() }}
+
 ## Sobre o livro
 
 {{ blocks.latest_posts(60, kind='nem-todos-os-passaros-querem-voar', heading=False) }}
