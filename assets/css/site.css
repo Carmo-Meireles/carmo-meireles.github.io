@@ -221,4 +221,4 @@ h2 { font-size: 1.6rem; font-weight: 500; }
 .letter-body blockquote p { margin: 0.3rem 0; }
 .letter-body .pullquote { margin: 2rem 0; font-size: 1.15rem; }
 .letter-body mark { background: none !important; color: inherit !important; }
-.letter-body iframe { max-width: 100%; }
+.letter-body iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }

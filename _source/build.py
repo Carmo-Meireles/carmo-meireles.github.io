@@ -224,6 +224,35 @@ def substack_posts(limit=60):
         return json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else []
 
 
+def imported_letters():
+    """Letters imported from Substack into data/letters.json (Substack blocks GitHub's servers,
+    so the daily build can't always read the feed; Claude refreshes this file from Carmo's browser)."""
+    import json
+    f = SRC / "data" / "letters.json"
+    out = []
+    for l in (json.loads(f.read_text(encoding="utf-8")) if f.exists() else []):
+        cover = l.get("cover", "")
+        if cover.startswith("https://substack-post-media"):
+            from urllib.parse import quote
+            cover = "https://substackcdn.com/image/fetch/w_800,c_limit,f_auto,q_auto:good/" + quote(cover, safe="")
+        out.append({
+            "title": l["title"], "slug": l["slug"], "link": l["link"], "date": l["date"],
+            "summary": l.get("subtitle", ""), "image": cover,
+            "kind": l.get("section") if l.get("section") in sections else section_for(l["slug"], l["title"], {}),
+            "content_pt": clean_letter(l["html"]), "content_en": "",
+        })
+    return out
+
+
+def all_letters():
+    """Imported letters, plus or updated by whatever the live feed returns, newest first."""
+    by_slug = {p["slug"]: p for p in imported_letters()}
+    for p in substack_posts():
+        if p.get("slug"):
+            by_slug[p["slug"]] = dict(by_slug.get(p["slug"], {}), **{k: v for k, v in p.items() if v})
+    return sorted(by_slug.values(), key=lambda p: p["date"], reverse=True)
+
+
 def letter_url(lang, slug):
     return f"/{lang}/{site['slugs'][lang]['letters']}/{slug}/"
 
@@ -247,7 +276,7 @@ def publications_by_year():
 def build():
     import shutil
     count_pubs = len(publications)
-    posts = [p for p in substack_posts() if p.get("slug")]
+    posts = all_letters()
     for lang in LANGS:  # letter pages are rebuilt from the feed every time
         shutil.rmtree(ROOT / lang / site["slugs"][lang]["letters"], ignore_errors=True)
     sitemap = []

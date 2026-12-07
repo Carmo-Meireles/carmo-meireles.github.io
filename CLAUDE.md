@@ -24,7 +24,7 @@ The GitHub Action (`.github/workflows/pages.yml`) builds and deploys on every pu
 
 Typical requests: "fiquei em 2.º no Irish" → add to `publications.yml`; "saiu a prova 04" → add the tasting to both `tea.md` and its haiku to `poems.yml`; "muda a estação" → `site.yml` → `season`. Images Carmo sends: portrait → `images/portrait.jpg`; tea haiga or drawings → `images/haiga/<poem id>.jpg`.
 
-**Letters:** every Substack letter becomes a site page in PT (`/pt/cartas/<slug>/`) and EN (`/en/letters/<slug>/`, the part after its "In English" heading), built from the RSS feed. Letters whose title starts with "Prova" also appear on the Tea page. Instagram posts are shown only from `_source/data/instagram.yml` (image + link, added by hand).
+**Letters:** every Substack letter becomes a site page in PT (`/pt/cartas/<slug>/`) and EN (`/en/letters/<slug>/`, the part after an "In English" heading, if there is one), grouped like the Substack sections (Escrita, Leitura, Chá, O livro; see `sections.yml`). Substack answers 403 to GitHub's servers, so the letters live in `_source/data/letters.json`, imported from Carmo's Substack through her built-in browser (`/api/v1/archive` + `/api/v1/posts/<slug>`, cleaned of sign-up boxes, images kept as Substack CDN links). When she says a new letter is out, refresh that file the same way. The build still tries the feed and adds anything newer. Instagram posts are shown only from `_source/data/instagram.yml` (image + link, added by hand).
 
 The Substack feed can't be reached from Claude's workspace; local builds use the saved copy in `_source/data/substack.json` (created by the Action's build) or show no letters. Don't write that file by hand.
 
